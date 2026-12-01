@@ -3,22 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>تکست‌گرام — شبکه اجتماعی گرافیکی متن</title>
+  <title>ZEUC GRAM</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #090b10;
-      --surface: #121622;
-      --surface-2: #191f30;
-      --surface-3: #222940;
-      --border: rgba(255, 255, 255, 0.08);
-      --text: #f3f5f9;
-      --muted: #8f9bb3;
+      --bg: #07090f;
+      --surface: #101522;
+      --surface-2: #171e30;
+      --surface-3: #202942;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f6fb;
+      --muted: #8b97b0;
       --accent: #7c5cff;
       --accent-2: #00d4ff;
+      --tg: #2aabee;
+      --ig-1: #f58529;
+      --ig-2: #dd2a7b;
+      --ig-3: #8134af;
       --danger: #ff4757;
-      --success: #2ed573;
-      --toolbar-h: 68px;
+      --toolbar-h: 66px;
       --radius: 18px;
     }
 
@@ -37,26 +40,250 @@
       overflow-x: hidden;
     }
 
+    /* اسپلش اسکرین گروه زئوس و ZEUC GRAM */
+    #splashScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at 50% 35%, rgba(124, 92, 255, 0.22), transparent 60%),
+                  radial-gradient(circle at 50% 75%, rgba(0, 212, 255, 0.14), transparent 60%),
+                  #06080e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    #splashScreen.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .zeus-badge-svg {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 22px rgba(124, 92, 255, 0.5));
+    }
+
+    .zeuc-word-stage {
+      position: relative;
+      width: 280px;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .zeuc-word-svg {
+      width: 260px;
+      height: 68px;
+      overflow: visible;
+    }
+
+    .zeuc-stroke-anim {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawZeuc 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes drawZeuc {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .glass-bolt-hit {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      opacity: 0;
+      transform: translateY(-48px) scale(1.45);
+      animation: boltDropCenter 0.65s cubic-bezier(0.2, 1.35, 0.3, 1) 0.95s forwards;
+      filter: drop-shadow(0 6px 18px rgba(0, 212, 255, 0.45));
+    }
+
+    @keyframes boltDropCenter {
+      0% { opacity: 0; transform: translateY(-48px) scale(1.45); }
+      70% { opacity: 1; transform: translateY(3px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .welcome-zeuc-msg {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      color: #f4f6fb;
+      opacity: 0;
+      transform: translateY(8px);
+      animation: msgFadeUp 0.55s ease 1.45s forwards;
+      text-align: center;
+    }
+
+    @keyframes msgFadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* صفحه تفکیک‌شده ورود و ثبت‌نام */
+    #authScreen {
+      display: none;
+      min-height: 100vh;
+      padding: 24px 16px 40px;
+      background: radial-gradient(circle at 15% 15%, rgba(221, 42, 123, 0.16), transparent 50%),
+                  radial-gradient(circle at 85% 85%, rgba(124, 92, 255, 0.18), transparent 50%),
+                  var(--bg);
+    }
+    #authScreen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(16, 21, 34, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 18px;
+      backdrop-filter: blur(16px);
+    }
+
+    .auth-brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .auth-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 5px;
+      border-radius: 15px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.2s ease;
+    }
+    .mode-tab-btn.active {
+      background: linear-gradient(135deg, var(--ig-1), var(--ig-2), var(--ig-3));
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .auth-pane {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .auth-pane.active {
+      display: block;
+    }
+
+    .gallery-pick-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 10px;
+      border-radius: 15px;
+      background: var(--surface-2);
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+    }
+
+    .auth-avatar-preview {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--surface-3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--accent);
+    }
+    .auth-avatar-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-2px) scale(1.05); }
+    }
+
+    .anim-cta-btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--ig-1), var(--ig-2), var(--accent));
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .anim-cta-btn:active { transform: scale(0.97); }
+    .anim-cta-btn svg {
+      width: 20px;
+      height: 20px;
+      animation: iconFloat 2.2s infinite ease-in-out;
+    }
+
+    /* پوسته اصلی اپ بعد از ورود */
+    #mainShell {
+      display: none;
+    }
+    #mainShell.active {
+      display: block;
+    }
+
     .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      height: 60px;
-      padding: 0 16px;
+      height: 58px;
+      padding: 0 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(9, 11, 16, 0.85);
-      backdrop-filter: blur(16px);
+      background: rgba(7, 9, 15, 0.88);
+      backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 800;
-      font-size: 16px;
+      font-size: 15.5px;
     }
 
     .status-dot {
@@ -72,42 +299,20 @@
       border: 1px solid rgba(124, 92, 255, 0.3);
     }
     .status-dot.online {
-      background: rgba(46, 213, 115, 0.12);
-      color: #6ef7a7;
-      border-color: rgba(46, 213, 115, 0.35);
-    }
-
-    .pill-btn {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .pill-btn:active { transform: scale(0.96); }
-    .pill-btn.primary {
-      background: linear-gradient(135deg, var(--accent), #5b3df5);
-      border-color: transparent;
-      color: #fff;
+      background: rgba(42, 171, 238, 0.14);
+      color: #67cbff;
+      border-color: rgba(42, 171, 238, 0.4);
     }
 
     .app-main {
       max-width: 560px;
       margin: 0 auto;
-      padding: 14px 14px calc(var(--toolbar-h) + 26px);
+      padding: 12px 12px calc(var(--toolbar-h) + 24px);
     }
 
     .view {
       display: none;
-      animation: fadeIn 0.16s ease-out;
+      animation: fadeIn 0.15s ease-out;
     }
     .view.active {
       display: block;
@@ -118,56 +323,61 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .following-strip {
+    .stories-bar {
       display: flex;
       gap: 12px;
       overflow-x: auto;
       padding: 4px 2px 14px;
       scrollbar-width: none;
     }
-    .following-strip::-webkit-scrollbar { display: none; }
+    .stories-bar::-webkit-scrollbar { display: none; }
 
-    .follow-chip {
+    .story-item {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      min-width: 66px;
+      min-width: 68px;
       cursor: pointer;
     }
 
-    .follow-ring {
-      width: 56px;
-      height: 56px;
+    .story-ring {
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
       padding: 2.5px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(45deg, var(--ig-1), var(--ig-2), var(--ig-3));
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .follow-ring.unfollowed {
+    .story-ring.seen {
       background: var(--surface-3);
     }
 
-    .follow-avatar {
+    .story-avatar {
       width: 100%;
       height: 100%;
       border-radius: 50%;
       background: var(--surface-2);
+      border: 2px solid var(--bg);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
       font-size: 16px;
-      color: #fff;
       overflow: hidden;
     }
+    .story-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-    .follow-name {
+    .story-label {
       font-size: 11px;
       color: var(--muted);
-      max-width: 68px;
+      max-width: 70px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -177,28 +387,29 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       overflow: hidden;
     }
 
     .post-head {
-      padding: 12px 14px;
+      padding: 11px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .post-author {
+    .user-trigger {
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
     }
 
     .mini-avatar {
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      background: linear-gradient(135deg, var(--ig-2), var(--accent));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -214,34 +425,34 @@
       object-fit: cover;
     }
 
-    .author-meta .name {
+    .user-meta .name {
       font-size: 13.5px;
       font-weight: 700;
     }
-    .author-meta .sub {
+    .user-meta .handle {
       font-size: 11px;
       color: var(--muted);
     }
 
-    .follow-btn {
-      padding: 5px 12px;
+    .follow-pill {
+      padding: 6px 13px;
       border-radius: 10px;
-      border: 1px solid rgba(124, 92, 255, 0.45);
-      background: rgba(124, 92, 255, 0.14);
-      color: #c5b8ff;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--ig-2));
+      color: #fff;
       font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
     }
-    .follow-btn.following {
+    .follow-pill.following {
       background: var(--surface-2);
-      border-color: var(--border);
       color: var(--muted);
+      border: 1px solid var(--border);
     }
 
     .text-canvas {
-      min-height: 185px;
-      padding: 24px 20px;
+      min-height: 190px;
+      padding: 24px 18px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -255,8 +466,8 @@
                   #111626;
     }
     .theme-sunset {
-      background: radial-gradient(circle at 15% 15%, rgba(255, 94, 138, 0.35), transparent 55%),
-                  radial-gradient(circle at 85% 85%, rgba(255, 179, 71, 0.25), transparent 55%),
+      background: radial-gradient(circle at 15% 15%, rgba(221, 42, 123, 0.36), transparent 55%),
+                  radial-gradient(circle at 85% 85%, rgba(245, 133, 41, 0.28), transparent 55%),
                   #1a1118;
     }
     .theme-emerald {
@@ -269,82 +480,73 @@
     }
 
     .post-title {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 800;
-      margin: 0 0 10px;
-      color: #fff;
+      margin: 0 0 8px;
     }
-
     .post-body {
       font-size: 15px;
-      line-height: 1.85;
-      color: #eef1f8;
+      line-height: 1.9;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
     .inline-svg-emoji {
-      width: 22px;
-      height: 22px;
-      vertical-align: -5px;
+      width: 24px;
+      height: 24px;
+      vertical-align: -6px;
       display: inline-block;
       margin: 0 2px;
     }
 
-    .post-footer {
-      padding: 10px 14px;
+    .post-actions {
+      padding: 10px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .icon-action {
+    .action-btn {
       background: none;
       border: none;
-      color: var(--muted);
+      color: var(--text);
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       padding: 4px;
     }
-    .icon-action.liked { color: #ff5e8a; }
 
-    .post-owner-btns {
+    .owner-actions {
       display: flex;
       gap: 6px;
     }
 
-    .mini-btn {
+    .chip-btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       border-radius: 9px;
-      padding: 5px 9px;
+      padding: 5px 10px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
-    .mini-btn.danger {
+    .chip-btn.danger {
       color: #ff7b88;
-      border-color: rgba(255, 71, 87, 0.3);
-      background: rgba(255, 71, 87, 0.1);
+      border-color: rgba(255, 71, 87, 0.35);
+      background: rgba(255, 71, 87, 0.12);
     }
 
-    .search-box {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
     .input {
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 13px;
-      padding: 11px 14px;
+      padding: 11px 13px;
       font-size: 13.5px;
       outline: none;
     }
@@ -352,160 +554,271 @@
       border-color: var(--accent);
     }
     textarea.input {
-      min-height: 110px;
+      min-height: 105px;
       resize: vertical;
       line-height: 1.7;
     }
 
-    .chat-layout {
+    .search-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .primary-btn {
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--ig-2));
+      color: #fff;
+      border-radius: 12px;
+      padding: 10px 15px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .secondary-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* دایرکت تلگرامی */
+    .tg-contacts {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .user-list {
-      display: flex;
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
+      margin-bottom: 12px;
     }
 
-    .user-chip {
+    .tg-contact-row {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
+      justify-content: space-between;
+      padding: 10px 12px;
       border-radius: 14px;
       background: var(--surface);
       border: 1px solid var(--border);
       cursor: pointer;
-      white-space: nowrap;
-      font-size: 12.5px;
-      font-weight: 600;
     }
-    .user-chip.active {
-      border-color: var(--accent);
-      background: rgba(124, 92, 255, 0.16);
+    .tg-contact-row.active {
+      border-color: var(--tg);
+      background: rgba(42, 171, 238, 0.12);
     }
 
-    .chat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
+    .tg-window {
+      background: linear-gradient(180deg, #0d1522 0%, #090e17 100%);
+      border: 1px solid rgba(42, 171, 238, 0.24);
       border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .tg-header {
+      padding: 11px 14px;
+      background: rgba(23, 36, 56, 0.92);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tg-messages {
       padding: 14px;
-      min-height: 290px;
-      max-height: 380px;
+      min-height: 270px;
+      max-height: 360px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
-    .msg {
-      max-width: 80%;
-      padding: 10px 13px;
-      border-radius: 15px;
+    .tg-bubble {
+      max-width: 82%;
+      padding: 9px 13px;
+      border-radius: 16px;
       font-size: 13.5px;
-      line-height: 1.65;
+      line-height: 1.7;
     }
-    .msg.me {
+    .tg-bubble.out {
       align-self: flex-start;
-      background: linear-gradient(135deg, var(--accent), #593cf0);
+      background: linear-gradient(135deg, #2aabee, #1d88c7);
       color: #fff;
       border-bottom-right-radius: 4px;
     }
-    .msg.them {
+    .tg-bubble.in {
       align-self: flex-end;
       background: var(--surface-2);
       border: 1px solid var(--border);
       border-bottom-left-radius: 4px;
     }
-    .msg-time {
-      font-size: 10px;
-      opacity: 0.7;
-      margin-top: 4px;
+
+    .tg-time {
       display: block;
+      font-size: 10px;
+      opacity: 0.78;
+      margin-top: 3px;
     }
 
-    .emoji-bar {
+    .tg-input-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 10px;
-      margin: 8px 0;
+      gap: 7px;
+      padding: 9px 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
     }
-    .emoji-btn {
-      background: none;
-      border: 1px solid transparent;
-      border-radius: 9px;
-      padding: 4px;
-      cursor: pointer;
+
+    .emoji-toggle-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--tg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
     }
-    .emoji-btn:hover {
+
+    .tg-send-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: var(--tg);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .emoji-picker-panel {
+      display: none;
+      background: var(--surface-2);
+      border-top: 1px solid var(--border);
+      padding: 10px;
+    }
+    .emoji-picker-panel.open {
+      display: block;
+    }
+
+    .emoji-cats {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .emoji-cats::-webkit-scrollbar { display: none; }
+
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-btn.active {
+      background: var(--tg);
+      color: #fff;
+      border-color: var(--tg);
+    }
+
+    .emoji-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding-top: 4px;
+    }
+
+    .emoji-cell {
+      background: none;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .emoji-cell:hover {
       background: var(--surface-3);
       border-color: var(--border);
     }
 
-    .card-panel {
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 15px;
       margin-bottom: 14px;
     }
 
-    .panel-title {
-      font-size: 15px;
-      font-weight: 800;
-      margin: 0 0 12px;
-    }
-
-    .form-row {
-      margin-bottom: 12px;
-    }
-    .form-row label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .profile-header {
+    .profile-top {
       display: flex;
       align-items: center;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .big-avatar {
-      width: 68px;
-      height: 68px;
+    .profile-info-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .avatar-lg {
+      width: 66px;
+      height: 66px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 2.5px;
+      background: linear-gradient(45deg, var(--ig-1), var(--ig-2), var(--ig-3));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
-      font-weight: 800;
-      color: #fff;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.15);
+      flex-shrink: 0;
     }
-    .big-avatar img {
+    .avatar-lg-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--surface-2);
+      border: 2px solid var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      overflow: hidden;
+    }
+    .avatar-lg-inner img {
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .stats-row {
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
@@ -515,8 +828,96 @@
       padding: 10px;
       margin-bottom: 14px;
     }
-    .stat-num { font-weight: 800; font-size: 15px; }
-    .stat-lbl { font-size: 11px; color: var(--muted); }
+    .stat-box {
+      cursor: pointer;
+    }
+    .stat-val { font-size: 15px; font-weight: 800; }
+    .stat-key { font-size: 11px; color: var(--muted); }
+
+    @keyframes pulsePlus {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .animated-plus-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 17px;
+      border: none;
+      background: linear-gradient(135deg, var(--ig-1), var(--ig-2), var(--ig-3));
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      animation: pulsePlus 2.3s infinite ease-in-out;
+      flex-shrink: 0;
+    }
+    .animated-plus-btn svg {
+      width: 26px;
+      height: 26px;
+      transition: transform 0.25s ease;
+    }
+    .animated-plus-btn:hover svg {
+      transform: rotate(90deg);
+    }
+
+    .composer-drawer {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .composer-drawer.open {
+      display: block;
+    }
+
+    .field {
+      margin-bottom: 11px;
+    }
+    .field label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .story-stage {
+      min-height: 240px;
+      border-radius: 16px;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin: 12px 0;
+    }
 
     .bottom-toolbar {
       position: fixed;
@@ -524,7 +925,7 @@
       left: 0;
       right: 0;
       height: var(--toolbar-h);
-      background: rgba(12, 15, 24, 0.92);
+      background: rgba(10, 13, 22, 0.94);
       backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
       z-index: 40;
@@ -547,9 +948,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 3px;
       cursor: pointer;
-      padding: 6px 2px;
       font-size: 10.5px;
       font-weight: 700;
     }
@@ -560,52 +960,55 @@
     .nav-item.active {
       color: #fff;
     }
-    .nav-item.active .svg-stroke {
-      stroke: #fff;
-    }
     .nav-item.active .svg-accent {
       stroke: var(--accent-2);
     }
 
     .toast {
       position: fixed;
-      top: 70px;
+      top: 68px;
       left: 50%;
-      transform: translateX(-50%) translateY(-10px);
+      transform: translateX(-50%) translateY(-8px);
       background: var(--surface-3);
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 9px 16px;
+      padding: 8px 15px;
       border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
+      font-size: 12px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 60;
-      white-space: nowrap;
+      z-index: 250;
     }
     .toast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
 
-    .empty-state {
+    .empty {
       text-align: center;
-      padding: 36px 16px;
+      padding: 28px 14px;
       color: var(--muted);
-      font-size: 13.5px;
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
 
-  <!-- آیکون‌ها و ایموجی‌های اختصاصی SVG -->
-  <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
+  <!-- آیکون‌های SVG اختصاصی، نماد گروه زئوس و مخزن ۳۰۰ ایموجی SVG -->
+  <svg id="svgLibrary" width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
     <defs>
-      <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#7c5cff"/>
-        <stop offset="100%" stop-color="#00d4ff"/>
+      <linearGradient id="zeusGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f58529"/>
+        <stop offset="50%" stop-color="#dd2a7b"/>
+        <stop offset="100%" stop-color="#7c5cff"/>
+      </linearGradient>
+
+      <linearGradient id="glassBoltGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+        <stop offset="55%" stop-color="#00d4ff" stop-opacity="0.72"/>
+        <stop offset="100%" stop-color="#7c5cff" stop-opacity="0.82"/>
       </linearGradient>
 
       <g id="icon-home">
@@ -616,12 +1019,11 @@
       <g id="icon-search">
         <circle class="svg-stroke" cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.9"/>
         <path class="svg-accent" d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-        <path class="svg-accent" d="M11 8v6M8 11h6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.7"/>
       </g>
 
       <g id="icon-chat">
-        <path class="svg-stroke" d="M4.5 5.5h15a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H9.5l-4.5 3v-3H4.5a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
-        <path class="svg-accent" d="M8 11.5h8M8 14.5h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path class="svg-stroke" d="M21 3L3 10.5l7.5 3L18 21l3-18z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+        <path class="svg-accent" d="M10.5 13.5L21 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
       </g>
 
       <g id="icon-gear">
@@ -634,195 +1036,354 @@
         <path class="svg-stroke" d="M4.5 20.5a7.5 7.5 0 0 1 15 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
       </g>
 
-      <g id="em-spark">
-        <circle cx="12" cy="12" r="10" fill="#7c5cff"/>
-        <path d="M12 5.5l1.8 4.2L18 11.5l-4.2 1.8L12 17.5l-1.8-4.2L6 11.5l4.2-1.8z" fill="#fff"/>
+      <g id="icon-plus-anim">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2.5"/>
+        <path d="M12 7.5v9M7.5 12h9" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
       </g>
-      <g id="em-heart">
-        <path d="M12 20.5s-8-5.1-8-11.1A4.4 4.4 0 0 1 12 6.8a4.4 4.4 0 0 1 8 2.6c0 6-8 11.1-8 11.1z" fill="#ff4d79"/>
+
+      <g id="icon-emoji-face">
+        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <circle cx="9" cy="10" r="1.3" fill="currentColor"/>
+        <circle cx="15" cy="10" r="1.3" fill="currentColor"/>
+        <path d="M8.5 14.5c1 1.8 2.2 2.5 3.5 2.5s2.5-.7 3.5-2.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
       </g>
-      <g id="em-fire">
-        <path d="M12.5 3C13 7.5 18 9 18 14a6 6 0 1 1-12 0c0-3.2 2-5.4 3.5-6.8-.2 1.8.6 3 1.8 3.3-.6-2.8.2-5.8 1.2-7.5z" fill="#ff8c24"/>
+
+      <g id="icon-send-arrow">
+        <path d="M21 3L3 10.5l7.5 3L18 21l3-18z" fill="currentColor"/>
       </g>
-      <g id="em-crown">
-        <path d="M4 18l-1.5-9 5.5 4L12 6l4 7 5.5-4L20 18H4z" fill="#ffd147"/>
-        <rect x="4" y="19" width="16" height="2" rx="1" fill="#f5b700"/>
+
+      <g id="icon-auth-signup">
+        <circle cx="9" cy="8" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M3 19.5c0-3.2 2.7-5.5 6-5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M17.5 11v6M14.5 14h6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
       </g>
-      <g id="em-bolt">
-        <path d="M13.5 2L5 13h6l-1 9 9-11h-6l.5-9z" fill="#00d4ff"/>
+
+      <g id="icon-auth-login">
+        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10 17l5-5-5-5M15 12H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
-      <g id="em-smile">
-        <circle cx="12" cy="12" r="10" fill="#ffd43b"/>
-        <circle cx="8.8" cy="10" r="1.3" fill="#181c28"/>
-        <circle cx="15.2" cy="10" r="1.3" fill="#181c28"/>
-        <path d="M8 14.2c1 2 2.4 3 4 3s3-1 4-3" fill="none" stroke="#181c28" stroke-width="1.8" stroke-linecap="round"/>
+
+      <g id="icon-gallery-pick">
+        <rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.9"/>
+        <circle cx="8.5" cy="9" r="1.5" fill="currentColor"/>
+        <path d="M5 17l5-5 3.5 3.5 2.5-2.5L19 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </defs>
   </svg>
 
-  <!-- هدر تمیز بدون پنجره تنظیمات دیتابیس -->
-  <header class="topbar">
-    <div class="brand">
-      <svg width="28" height="28" viewBox="0 0 28 28">
-        <rect x="2" y="2" width="24" height="24" rx="8" fill="url(#logoGrad)"/>
-        <path d="M8.5 10h11M14 10v9.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- اسپلش اسکرین ابتدایی گروه زئوس و ZEUC GRAM -->
+  <div id="splashScreen">
+    <svg class="zeus-badge-svg" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="52" fill="none" stroke="url(#zeusGrad)" stroke-width="2.5" stroke-dasharray="10 6">
+        <animateTransform attributeName="transform" type="rotate" from="0 60 60" to="360 60 60" dur="8s" repeatCount="indefinite"/>
+      </circle>
+      <!-- حرف Z نماد گروه زئوس -->
+      <path class="zeuc-stroke-anim" d="M33 34H87L36 86H88" fill="none" stroke="url(#zeusGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="zeuc-word-stage">
+      <svg class="zeuc-word-svg" viewBox="0 0 260 64">
+        <text x="130" y="46" text-anchor="middle" font-size="42" font-weight="900" letter-spacing="8" fill="none" stroke="url(#zeusGrad)" stroke-width="2" class="zeuc-stroke-anim">ZEUC</text>
       </svg>
-      <span>تکست‌گرام</span>
+      <!-- لوگوی رعد شیشه‌ای که وسط متن فرود می‌آید -->
+      <svg class="glass-bolt-hit" viewBox="0 0 64 64">
+        <rect x="6" y="6" width="52" height="52" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+        <path d="M36 12L18 35h13l-3 17 18-23H33l3-17z" fill="url(#glassBoltGrad)" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
     </div>
-    <span id="connStatus" class="status-dot">در حال اتصال...</span>
-  </header>
+
+    <div class="welcome-zeuc-msg">به اپ ZEUC GRAM خوش آمدید</div>
+  </div>
 
   <div id="toast" class="toast"></div>
 
-  <main class="app-main">
-    <!-- ۱. خانه: پست‌های فالو شده از جدید به قدیم -->
-    <section id="view-home" class="view active">
-      <div class="following-strip" id="followingStrip"></div>
-      <div id="homeFeed"></div>
-    </section>
-
-    <!-- ۲. ذره‌بین: پست‌های رندوم افراد مختلف -->
-    <section id="view-explore" class="view">
-      <div class="search-box">
-        <input id="exploreSearch" class="input" type="text" placeholder="جستجو در پست‌های رندوم، متن یا نام فرد..." oninput="renderExplore()" />
-        <button class="pill-btn primary" onclick="shuffleRandomPosts()">پست رندوم</button>
-      </div>
-      <div id="exploreFeed"></div>
-    </section>
-
-    <!-- ۳. دایرکت وسط تولبار: جستجوی آیدی یا اسم شخص + چت -->
-    <section id="view-chat" class="view">
-      <div class="search-box">
-        <input id="chatSearch" class="input" type="text" placeholder="جستجوی آیدی (@...) یا اسم شخص..." oninput="renderChatUsers()" />
-      </div>
-      <div class="user-list" id="chatUserList"></div>
-      <div class="chat-layout">
-        <div class="card-panel" style="padding:10px 14px; margin-bottom:0;">
-          <strong id="activeChatTitle" style="font-size:13.5px;">یک نفر را انتخاب کن</strong>
-          <span id="activeChatHandle" style="font-size:11.5px; color:var(--muted); margin-right:6px;" dir="ltr"></span>
-        </div>
-        <div class="chat-box" id="chatMessages"></div>
-        <div class="emoji-bar" id="chatEmojiBar"></div>
-        <div class="search-box" style="margin-bottom:0;">
-          <input id="chatInput" class="input" type="text" placeholder="پیام متنی بنویس..." onkeydown="if(event.key==='Enter') sendChatMessage()" />
-          <button class="pill-btn primary" onclick="sendChatMessage()">ارسال</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ۴. تنظیمات پروفایل (چرخ‌دنده) -->
-    <section id="view-settings" class="view">
-      <div class="card-panel">
-        <h2 class="panel-title">تنظیمات پروفایل</h2>
-        <div class="profile-header">
-          <div class="big-avatar" id="settingsAvatarPreview"></div>
-          <div>
-            <label class="pill-btn" for="avatarFileInput">انتخاب عکس پروفایل</label>
-            <input id="avatarFileInput" type="file" accept="image/*" style="display:none" onchange="handleAvatarChange(event)" />
-          </div>
-        </div>
-        <div class="form-row">
-          <label>نام نمایشی</label>
-          <input id="setNameInput" class="input" type="text" />
-        </div>
-        <div class="form-row">
-          <label>آیدی کاربری</label>
-          <input id="setHandleInput" class="input" type="text" dir="ltr" />
-        </div>
-        <div class="form-row">
-          <label>تغییر رمز عبور</label>
-          <input id="setPassInput" class="input" type="password" placeholder="رمز جدید را وارد کن..." />
-        </div>
-        <button class="pill-btn primary" onclick="saveProfileSettings()">ذخیره تغییرات پروفایل</button>
-      </div>
-    </section>
-
-    <!-- ۵. پیج شخصی (آدمک): ساخت، دیدن، ادیت، تنظیمات و حذف پست -->
-    <section id="view-profile" class="view">
-      <div class="card-panel">
-        <div class="profile-header">
-          <div class="big-avatar" id="myAvatarPreview"></div>
-          <div>
-            <div id="myDisplayName" style="font-size:17px; font-weight:800;"></div>
-            <div id="myDisplayHandle" style="font-size:12.5px; color:var(--muted);" dir="ltr"></div>
-          </div>
-        </div>
-        <div class="stats-row">
-          <div>
-            <div class="stat-num" id="myPostsCount">0</div>
-            <div class="stat-lbl">پست‌ها</div>
-          </div>
-          <div>
-            <div class="stat-num" id="myFollowingCount">0</div>
-            <div class="stat-lbl">دنبال‌شده</div>
-          </div>
-          <div>
-            <div class="stat-num" id="myLikesCount">0</div>
-            <div class="stat-lbl">لایک‌ها</div>
-          </div>
-        </div>
-
-        <h3 class="panel-title" id="composerTitle">انتشار پست متنی جدید</h3>
-        <div class="form-row">
-          <label>عنوان کوتاه (اختیاری)</label>
-          <input id="postTitleInput" class="input" type="text" placeholder="مثلاً: یک جمله ماندگار..." />
-        </div>
-        <div class="form-row">
-          <label>متن پست</label>
-          <textarea id="postBodyInput" class="input" placeholder="متن خود را بنویس یا از ایموجی‌های SVG پایین استفاده کن..."></textarea>
-        </div>
-        <div class="emoji-bar" id="postEmojiBar"></div>
-        <div class="form-row">
-          <label>تم گرافیکی و وضعیت پست</label>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <select id="postThemeSelect" class="input" style="width:auto; flex:1;">
-              <option value="theme-aurora">تم نئون و بنفش (Aurora)</option>
-              <option value="theme-sunset">تم غروب و گرم (Sunset)</option>
-              <option value="theme-emerald">تم زمردی (Emerald)</option>
-              <option value="theme-noir">تم دارک کلاسیک (Noir)</option>
-            </select>
-            <select id="postVisibilitySelect" class="input" style="width:auto; flex:1;">
-              <option value="public">عمومی</option>
-              <option value="followers">فقط دنبال‌کنندگان</option>
-            </select>
-          </div>
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="pill-btn primary" id="publishPostBtn" onclick="submitPost()">انتشار پست</button>
-          <button class="pill-btn" id="cancelEditBtn" style="display:none;" onclick="cancelEditPost()">لغو ویرایش</button>
-        </div>
+  <!-- صفحه تفکیک‌شده ثبت‌نام و ورود -->
+  <div id="authScreen">
+    <div class="auth-shell">
+      <div class="auth-brand-row">
+        <svg width="32" height="32" viewBox="0 0 32 32">
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="url(#zeusGrad)"/>
+          <path d="M9 10h14L10 22h14" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <strong style="font-size:18px; letter-spacing:0.5px;">ZEUC GRAM</strong>
       </div>
 
-      <h3 class="panel-title" style="padding-right:4px;">پست‌های من</h3>
-      <div id="myPostsList"></div>
-    </section>
-  </main>
+      <div class="auth-mode-switch">
+        <button type="button" class="mode-tab-btn active" id="tabSignupBtn" onclick="switchAuthMode('signup')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><use href="#icon-auth-signup"/></svg>
+          <span>ثبت‌نام</span>
+        </button>
+        <button type="button" class="mode-tab-btn" id="tabLoginBtn" onclick="switchAuthMode('login')">
+          <svg width="18" height="18" viewBox="0 0 24 24"><use href="#icon-auth-login"/></svg>
+          <span>ورود</span>
+        </button>
+      </div>
 
-  <!-- تولبار پایین: 1. خانه | 2. اکسپلور | 3. دایرکت | 4. تنظیمات | 5. پیج من -->
-  <nav class="bottom-toolbar" aria-label="منوی اصلی">
-    <div class="toolbar-inner">
-      <button class="nav-item active" data-view="home" onclick="switchView('home', this)">
-        <svg viewBox="0 0 24 24"><use href="#icon-home"/></svg>
-        <span>خانه</span>
-      </button>
-      <button class="nav-item" data-view="explore" onclick="switchView('explore', this)">
-        <svg viewBox="0 0 24 24"><use href="#icon-search"/></svg>
-        <span>اکسپلور</span>
-      </button>
-      <button class="nav-item" data-view="chat" onclick="switchView('chat', this)">
-        <svg viewBox="0 0 24 24"><use href="#icon-chat"/></svg>
-        <span>دایرکت</span>
-      </button>
-      <button class="nav-item" data-view="settings" onclick="switchView('settings', this)">
-        <svg viewBox="0 0 24 24"><use href="#icon-gear"/></svg>
-        <span>تنظیمات</span>
-      </button>
-      <button class="nav-item" data-view="profile" onclick="switchView('profile', this)">
-        <svg viewBox="0 0 24 24"><use href="#icon-user"/></svg>
-        <span>پیج من</span>
-      </button>
+      <!-- فرم ثبت‌نام -->
+      <div class="auth-pane active" id="paneSignup">
+        <div class="gallery-pick-row">
+          <div class="auth-avatar-preview" id="signupAvatarPreview">
+            <svg width="26" height="26" viewBox="0 0 24 24" style="color:var(--muted)"><use href="#icon-user"/></svg>
+          </div>
+          <div>
+            <label class="secondary-btn" for="signupAvatarInput" style="cursor:pointer;">
+              <svg width="17" height="17" viewBox="0 0 24 24"><use href="#icon-gallery-pick"/></svg>
+              <span>انتخاب پروفایل از گالری</span>
+            </label>
+            <input id="signupAvatarInput" type="file" accept="image/*" style="display:none" onchange="onSignupAvatarPick(event)" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>اسم</label>
+          <input id="regName" class="input" type="text" placeholder="نام خود را وارد کنید" />
+        </div>
+
+        <div class="field">
+          <label>آیدی (تکراری نباشد)</label>
+          <input id="regHandle" class="input" type="text" dir="ltr" placeholder="@your_id" />
+        </div>
+
+        <div class="field">
+          <label>رمز ۶ رقمی</label>
+          <input id="regPin" class="input" type="password" inputmode="numeric" maxlength="6" dir="ltr" placeholder="••••••" />
+        </div>
+
+        <div class="field">
+          <label>بیوگرافی (اختیاری)</label>
+          <input id="regBio" class="input" type="text" placeholder="درباره من..." />
+        </div>
+
+        <button type="button" class="anim-cta-btn" onclick="handleSignupSubmit()">
+          <svg viewBox="0 0 24 24"><use href="#icon-auth-signup"/></svg>
+          <span>ساخت حساب ZEUC GRAM</span>
+        </button>
+      </div>
+
+      <!-- فرم ورود -->
+      <div class="auth-pane" id="paneLogin">
+        <div class="field">
+          <label>آیدی</label>
+          <input id="loginHandle" class="input" type="text" dir="ltr" placeholder="@your_id" />
+        </div>
+
+        <div class="field">
+          <label>رمز</label>
+          <input id="loginPin" class="input" type="password" dir="ltr" placeholder="رمز خود را وارد کنید" onkeydown="if(event.key==='Enter') handleLoginSubmit()" />
+        </div>
+
+        <button type="button" class="anim-cta-btn" onclick="handleLoginSubmit()">
+          <svg viewBox="0 0 24 24"><use href="#icon-auth-login"/></svg>
+          <span>ورود به حساب</span>
+        </button>
+      </div>
     </div>
-  </nav>
+  </div>
+
+  <!-- محیط اصلی برنامه -->
+  <div id="mainShell">
+    <header class="topbar">
+      <div class="brand">
+        <svg width="26" height="26" viewBox="0 0 28 28">
+          <rect x="2" y="2" width="24" height="24" rx="8" fill="url(#zeusGrad)"/>
+          <path d="M8 9h12L9 19h12" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>ZEUC GRAM</span>
+      </div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span id="connStatus" class="status-dot">آفلاین</span>
+        <button type="button" class="chip-btn" onclick="logoutUser()">خروج</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <!-- ۱. خانه -->
+      <section id="view-home" class="view active">
+        <div class="stories-bar" id="storiesBar"></div>
+        <div id="homeFeed"></div>
+      </section>
+
+      <!-- ۲. اکسپلور -->
+      <section id="view-explore" class="view">
+        <div class="search-row">
+          <input id="exploreSearch" class="input" type="text" placeholder="جستجو در پست‌ها یا @آیدی..." oninput="renderExplore()" />
+          <button class="primary-btn" onclick="shuffleExplore()">رندوم</button>
+        </div>
+        <div id="exploreFeed"></div>
+      </section>
+
+      <!-- ۳. دایرکت تلگرامی + پنل ۳۰۰ ایموجی SVG -->
+      <section id="view-chat" class="view">
+        <div class="search-row">
+          <input id="chatSearch" class="input" type="text" placeholder="جستجو یا وارد کردن @آیدی..." oninput="renderChatContacts()" />
+        </div>
+        <div class="tg-contacts" id="chatContacts"></div>
+
+        <div class="tg-window">
+          <div class="tg-header">
+            <div class="user-trigger" onclick="openUserPage(state.activeChatHandle)">
+              <div class="mini-avatar" id="tgHeaderAvatar"></div>
+              <div class="user-meta">
+                <div class="name" id="tgHeaderName"></div>
+                <div class="handle" id="tgHeaderHandle" dir="ltr"></div>
+              </div>
+            </div>
+            <button class="chip-btn" onclick="openUserPage(state.activeChatHandle)">پیج</button>
+          </div>
+
+          <div class="tg-messages" id="tgMessages"></div>
+
+          <div class="emoji-picker-panel" id="emojiPickerPanel">
+            <div class="emoji-cats" id="emojiCatsBar"></div>
+            <div class="emoji-grid" id="emojiGrid"></div>
+          </div>
+
+          <div class="tg-input-bar">
+            <button type="button" class="emoji-toggle-btn" title="ایموجی‌ها" onclick="toggleEmojiPicker()">
+              <svg width="22" height="22" viewBox="0 0 24 24"><use href="#icon-emoji-face"/></svg>
+            </button>
+            <input id="tgInput" class="input" style="padding:9px 12px;" type="text" placeholder="پیام بنویس..." onkeydown="if(event.key==='Enter') sendDirectMessage()" />
+            <button type="button" class="tg-send-btn" title="ارسال" onclick="sendDirectMessage()">
+              <svg width="18" height="18" viewBox="0 0 24 24"><use href="#icon-send-arrow"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ۴. تنظیمات -->
+      <section id="view-settings" class="view">
+        <div class="panel">
+          <div class="profile-top">
+            <div class="profile-info-left">
+              <div class="avatar-lg">
+                <div class="avatar-lg-inner" id="setAvatarBox"></div>
+              </div>
+              <div>
+                <label class="secondary-btn" for="setAvatarFile">تغییر عکس</label>
+                <input id="setAvatarFile" type="file" accept="image/*" style="display:none" onchange="onAvatarSelected(event)" />
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>اسم</label>
+            <input id="setName" class="input" type="text" />
+          </div>
+          <div class="field">
+            <label>بیوگرافی</label>
+            <input id="setBio" class="input" type="text" />
+          </div>
+          <div class="field">
+            <label>استوری</label>
+            <input id="setStory" class="input" type="text" />
+          </div>
+          <button class="primary-btn" onclick="saveProfileSettings()">ذخیره</button>
+        </div>
+      </section>
+
+      <!-- ۵. پروفایل شخصی + دکمه مثبت SVG متحرک -->
+      <section id="view-profile" class="view">
+        <div class="panel">
+          <div class="profile-top">
+            <div class="profile-info-left" onclick="openStoryModal(state.currentUser.handle)">
+              <div class="avatar-lg">
+                <div class="avatar-lg-inner" id="myAvatarBox"></div>
+              </div>
+              <div>
+                <div id="myNameText" style="font-size:16px; font-weight:800;"></div>
+                <div id="myHandleText" style="font-size:12px; color:var(--muted);" dir="ltr"></div>
+                <div id="myBioText" style="font-size:12px; color:var(--muted); margin-top:3px;"></div>
+              </div>
+            </div>
+
+            <button type="button" class="animated-plus-btn" title="پست جدید" onclick="togglePostComposer()">
+              <svg viewBox="0 0 24 24"><use href="#icon-plus-anim"/></svg>
+            </button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-val" id="myPostCount">0</div>
+              <div class="stat-key">پست</div>
+            </div>
+            <div class="stat-box" onclick="openFollowersModal(state.currentUser.handle)">
+              <div class="stat-val" id="myFollowerCount">0</div>
+              <div class="stat-key">فالور</div>
+            </div>
+            <div class="stat-box" onclick="openFollowingModal(state.currentUser.handle)">
+              <div class="stat-val" id="myFollowingCount">0</div>
+              <div class="stat-key">فالوینگ</div>
+            </div>
+          </div>
+
+          <div class="composer-drawer" id="postComposerDrawer">
+            <div class="field">
+              <label>عنوان</label>
+              <input id="newPostTitle" class="input" type="text" />
+            </div>
+            <div class="field">
+              <label>متن پست</label>
+              <textarea id="newPostBody" class="input"></textarea>
+            </div>
+            <div class="field">
+              <label>تم</label>
+              <select id="newPostTheme" class="input">
+                <option value="theme-aurora">Aurora</option>
+                <option value="theme-sunset">Sunset</option>
+                <option value="theme-emerald">Emerald</option>
+                <option value="theme-noir">Noir</option>
+              </select>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="primary-btn" id="savePostBtn" onclick="publishOrUpdatePost()">ثبت پست</button>
+              <button class="secondary-btn" onclick="closePostComposer()">بستن</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="myPostsFeed"></div>
+      </section>
+
+      <!-- پیج سایر کاربران -->
+      <section id="view-user-page" class="view">
+        <div style="margin-bottom:10px;">
+          <button class="secondary-btn" onclick="backFromUserPage()">بازگشت</button>
+        </div>
+        <div class="panel" id="targetUserCard"></div>
+        <div id="targetUserPosts"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-toolbar">
+      <div class="toolbar-inner">
+        <button class="nav-item active" data-view="home" onclick="switchTab('home', this)">
+          <svg viewBox="0 0 24 24"><use href="#icon-home"/></svg>
+          <span>خانه</span>
+        </button>
+        <button class="nav-item" data-view="explore" onclick="switchTab('explore', this)">
+          <svg viewBox="0 0 24 24"><use href="#icon-search"/></svg>
+          <span>اکسپلور</span>
+        </button>
+        <button class="nav-item" data-view="chat" onclick="switchTab('chat', this)">
+          <svg viewBox="0 0 24 24"><use href="#icon-chat"/></svg>
+          <span>دایرکت</span>
+        </button>
+        <button class="nav-item" data-view="settings" onclick="switchTab('settings', this)">
+          <svg viewBox="0 0 24 24"><use href="#icon-gear"/></svg>
+          <span>تنظیمات</span>
+        </button>
+        <button class="nav-item" data-view="profile" onclick="switchTab('profile', this)">
+          <svg viewBox="0 0 24 24"><use href="#icon-user"/></svg>
+          <span>پروفایل</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- مودال استوری و لیست فالور/فالوینگ -->
+  <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeInfoModal()">
+    <div class="modal-card" id="infoModalBody"></div>
+  </div>
 
   <script>
     const SUPABASE_CONFIG = {
@@ -830,44 +1391,187 @@
       key: "sb_publishable_-GdIgi3ei9hEnccdjpFY6g_z88xdCa5"
     };
 
-    const EMOJIS = [
-      { code: "[em:spark]", id: "em-spark", label: "درخشش" },
-      { code: "[em:heart]", id: "em-heart", label: "قلب" },
-      { code: "[em:fire]", id: "em-fire", label: "آتش" },
-      { code: "[em:crown]", id: "em-crown", label: "تاج" },
-      { code: "[em:bolt]", id: "em-bolt", label: "انرژی" },
-      { code: "[em:smile]", id: "em-smile", label: "لبخند" }
+    // ۳۰۰ ایموجی SVG اختصاصی در ۵ دسته (هر دسته ۶۰ ایموجی)
+    const EMOJI_CATEGORIES = [
+      { id: "faces", label: "حالات چهره" },
+      { id: "flags", label: "پرچم کشورها" },
+      { id: "nature", label: "حیوانات و گیاهان و میوه‌ها" },
+      { id: "tools", label: "ابزارآلات، تفنگ، چاقو و اشیا" },
+      { id: "signs", label: "اشاره‌ها و علامت‌های مهم" }
     ];
 
-    const SAMPLE_USERS = [
-      { id: "u1", name: "آوا راد", handle: "@ava_rad" },
-      { id: "u2", name: "سامان کاویانی", handle: "@saman_art" },
-      { id: "u3", name: "نیلوفر بهرامی", handle: "@niloofar_txt" },
-      { id: "u4", name: "دارا مهرجو", handle: "@dara_m" }
-    ];
+    const EMOJI_ITEMS = [];
+
+    function buildThreeHundredSvgEmojis() {
+      const defsEl = document.querySelector("#svgLibrary defs");
+      const faceColors = ["#ffd43b", "#ffbe3b", "#ffa94d", "#ff8787", "#b197fc", "#66d9e8"];
+      const flagPalettes = [
+        ["#239f40", "#ffffff", "#da0000"],
+        ["#002654", "#ffffff", "#ce1126"],
+        ["#000000", "#dd0000", "#ffce00"],
+        ["#008c45", "#f4f5f0", "#cd212a"],
+        ["#0038a8", "#ffffff", "#d7141a"],
+        ["#11457e", "#ffffff", "#d7141a"]
+      ];
+      const natureColors = ["#ff922b", "#69db7c", "#ff6b6b", "#fcc419", "#a9e34b", "#4dabf7", "#e599f7", "#20c997"];
+      const toolColors = ["#ced4da", "#868e96", "#495057", "#ff6b6b", "#ffa94d", "#748ffc", "#38d9a9", "#f783ac"];
+      const signColors = ["#ff4757", "#2ed573", "#1e90ff", "#ffa502", "#7c5cff", "#00d4ff"];
+
+      let idx = 1;
+
+      for (let i = 0; i < 60; i++) {
+        const id = `svg-em-${idx++}`;
+        const code = `[em:${id}]`;
+        const c = faceColors[i % faceColors.length];
+        const mood = i % 6;
+        let mouth = `<path d="M8 15c1.2 2 2.5 2.8 4 2.8s2.8-.8 4-2.8" fill="none" stroke="#181c28" stroke-width="2" stroke-linecap="round"/>`;
+        if (mood === 1) mouth = `<path d="M8 16.5c1.5-2 2.5-2.5 4-2.5s2.5.5 4 2.5" fill="none" stroke="#181c28" stroke-width="2" stroke-linecap="round"/>`;
+        if (mood === 2) mouth = `<ellipse cx="12" cy="15.8" rx="2.4" ry="3" fill="#181c28"/>`;
+        if (mood === 3) mouth = `<path d="M8.5 15.5h7" stroke="#181c28" stroke-width="2.2" stroke-linecap="round"/>`;
+        if (mood === 4) mouth = `<path d="M8 14.5q2 3 4 0t4 0" fill="none" stroke="#181c28" stroke-width="2" stroke-linecap="round"/>`;
+        if (mood === 5) mouth = `<path d="M8.5 14.8c1 2.5 6 2.5 7 0z" fill="#ff5e8a" stroke="#181c28" stroke-width="1.5"/>`;
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("id", id);
+        g.innerHTML = `
+          <circle cx="12" cy="12" r="10" fill="${c}" transform="rotate(${(i * 15) % 360} 12 12)"/>
+          <circle cx="8.7" cy="9.8" r="1.4" fill="#181c28"/>
+          <circle cx="15.3" cy="9.8" r="1.4" fill="#181c28"/>
+          ${mouth}
+        `;
+        defsEl.appendChild(g);
+        EMOJI_ITEMS.push({ id, code, cat: "faces" });
+      }
+
+      for (let i = 0; i < 60; i++) {
+        const id = `svg-em-${idx++}`;
+        const code = `[em:${id}]`;
+        const pal = flagPalettes[i % flagPalettes.length];
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("id", id);
+        g.innerHTML = `
+          <rect x="2" y="5" width="20" height="14" rx="3" fill="${pal[0]}"/>
+          <rect x="2" y="9.6" width="20" height="4.8" fill="${pal[1]}"/>
+          <rect x="2" y="14.4" width="20" height="4.6" fill="${pal[2]}"/>
+          <circle cx="12" cy="12" r="2.2" fill="none" stroke="${pal[2]}" stroke-width="1.4"/>
+        `;
+        defsEl.appendChild(g);
+        EMOJI_ITEMS.push({ id, code, cat: "flags" });
+      }
+
+      for (let i = 0; i < 60; i++) {
+        const id = `svg-em-${idx++}`;
+        const code = `[em:${id}]`;
+        const c = natureColors[i % natureColors.length];
+        const variant = i % 3;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("id", id);
+        if (variant === 0) {
+          g.innerHTML = `
+            <polygon points="5,9 8,4 11,8" fill="${c}"/>
+            <polygon points="13,8 16,4 19,9" fill="${c}"/>
+            <circle cx="12" cy="13" r="7.5" fill="${c}"/>
+            <circle cx="9.5" cy="12.5" r="1.2" fill="#181c28"/>
+            <circle cx="14.5" cy="12.5" r="1.2" fill="#181c28"/>
+            <circle cx="12" cy="14.8" r="1.3" fill="#ff5e8a"/>
+          `;
+        } else if (variant === 1) {
+          g.innerHTML = `
+            <path d="M12 5v4" stroke="#40c057" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="12" cy="14" r="7" fill="${c}"/>
+            <ellipse cx="10" cy="11.5" rx="1.6" ry="3" fill="#fff" opacity="0.35"/>
+          `;
+        } else {
+          g.innerHTML = `
+            <path d="M12 20V10" stroke="#51cf66" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="8.5" r="4" fill="${c}"/>
+            <path d="M12 13c-3.5-1-6 1-6 3.5 2.5 0 4.5-1 6-3.5z" fill="#69db7c"/>
+            <path d="M12 15c3.5-1 6 1 6 3.5-2.5 0-4.5-1-6-3.5z" fill="#40c057"/>
+          `;
+        }
+        defsEl.appendChild(g);
+        EMOJI_ITEMS.push({ id, code, cat: "nature" });
+      }
+
+      for (let i = 0; i < 60; i++) {
+        const id = `svg-em-${idx++}`;
+        const code = `[em:${id}]`;
+        const c = toolColors[i % toolColors.length];
+        const variant = i % 3;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("id", id);
+        if (variant === 0) {
+          g.innerHTML = `
+            <rect x="4" y="9" width="11" height="4.5" rx="1.5" fill="${c}"/>
+            <rect x="4" y="13" width="4.5" height="6.5" rx="1.2" fill="#8b5cf6"/>
+            <path d="M15 10.5h5v2.5h-5z" fill="#adb5bd"/>
+          `;
+        } else if (variant === 1) {
+          g.innerHTML = `
+            <path d="M5 19l6-6 3 3-6 6H5v-3z" fill="#8b5cf6"/>
+            <path d="M11 13l7.5-8.5c1 1.5 1 4.5-1.5 7L14 14.5 11 13z" fill="${c}"/>
+          `;
+        } else {
+          g.innerHTML = `
+            <rect x="5" y="11" width="14" height="3" rx="1.5" fill="${c}"/>
+            <circle cx="17" cy="12.5" r="4.5" fill="none" stroke="${c}" stroke-width="2.4"/>
+            <circle cx="7" cy="12.5" r="3.5" fill="none" stroke="${c}" stroke-width="2.2"/>
+          `;
+        }
+        defsEl.appendChild(g);
+        EMOJI_ITEMS.push({ id, code, cat: "tools" });
+      }
+
+      for (let i = 0; i < 60; i++) {
+        const id = `svg-em-${idx++}`;
+        const code = `[em:${id}]`;
+        const c = signColors[i % signColors.length];
+        const variant = i % 3;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("id", id);
+        if (variant === 0) {
+          g.innerHTML = `
+            <rect x="7" y="9" width="11" height="9" rx="3" fill="${c}"/>
+            <path d="M11 9V6.5a2 2 0 0 1 4 0V9" fill="none" stroke="${c}" stroke-width="2.2"/>
+            <path d="M4 11h3v7H4z" fill="#ffd43b"/>
+          `;
+        } else if (variant === 1) {
+          g.innerHTML = `
+            <polygon points="12,3 22,20 2,20" fill="${c}"/>
+            <rect x="11" y="9" width="2" height="6" rx="1" fill="#fff"/>
+            <circle cx="12" cy="17.5" r="1.2" fill="#fff"/>
+          `;
+        } else {
+          g.innerHTML = `
+            <circle cx="12" cy="12" r="9.5" fill="${c}"/>
+            <path d="M8 12.5l2.8 2.8L16.5 9.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          `;
+        }
+        defsEl.appendChild(g);
+        EMOJI_ITEMS.push({ id, code, cat: "signs" });
+      }
+    }
 
     const DEFAULT_STATE = {
-      profile: {
-        name: "کاربر من",
-        handle: "@user_" + Math.floor(1000 + Math.random() * 9000),
-        password: "",
-        avatar: ""
-      },
-      following: ["@ava_rad", "@saman_art"],
+      accounts: {},
+      currentUser: null,
+      following: [],
       editingPostId: null,
-      activeChatHandle: "@ava_rad",
+      activeChatHandle: "",
       posts: [],
       messages: []
     };
 
     let state = loadState();
-    let randomOrder = [];
+    let pendingSignupAvatar = "";
+    let randomIds = [];
+    let activeEmojiCat = "faces";
+    let previousView = "home";
     let sbClient = null;
-    let isOnline = false;
 
     function loadState() {
       try {
-        const raw = localStorage.getItem("textgram_online_v2");
+        const raw = localStorage.getItem("zeuc_gram_v1");
         if (!raw) return structuredClone(DEFAULT_STATE);
         return { ...structuredClone(DEFAULT_STATE), ...JSON.parse(raw) };
       } catch {
@@ -877,7 +1581,7 @@
 
     function saveState() {
       try {
-        localStorage.setItem("textgram_online_v2", JSON.stringify(state));
+        localStorage.setItem("zeuc_gram_v1", JSON.stringify(state));
       } catch {}
     }
 
@@ -897,50 +1601,146 @@
         .replace(/"/g, "&quot;");
     }
 
-    function formatTextWithSvgEmojis(text = "") {
-      let html = escapeHtml(text);
-      for (const em of EMOJIS) {
-        const safeCode = em.code.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-        html = html.replace(
-          new RegExp(safeCode, "g"),
-          `<svg class="inline-svg-emoji" viewBox="0 0 24 24" title="${em.label}"><use href="#${em.id}"/></svg>`
-        );
+    function renderTextWithEmojis(text = "") {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/\[em:(svg-em-\d+)\]/g, (_, id) => {
+        return `<svg class="inline-svg-emoji" viewBox="0 0 24 24"><use href="#${id}"/></svg>`;
+      });
+      return safe;
+    }
+
+    function normalizeHandle(raw) {
+      let h = (raw || "").trim().toLowerCase();
+      if (!h) return "";
+      if (!h.startsWith("@")) h = "@" + h;
+      return h;
+    }
+
+    // کنترل اسپلش اسکرین زئوس و نمایش صفحه ورود/ثبت‌نام یا اپ
+    function runSplashFlow() {
+      setTimeout(() => {
+        document.getElementById("splashScreen").classList.add("hide");
+        if (state.currentUser && state.accounts[state.currentUser.handle]) {
+          enterAppShell();
+        } else {
+          document.getElementById("authScreen").classList.add("active");
+        }
+      }, 2200);
+    }
+
+    function switchAuthMode(mode) {
+      const isSignup = mode === "signup";
+      document.getElementById("tabSignupBtn").classList.toggle("active", isSignup);
+      document.getElementById("tabLoginBtn").classList.toggle("active", !isSignup);
+      document.getElementById("paneSignup").classList.toggle("active", isSignup);
+      document.getElementById("paneLogin").classList.toggle("active", !isSignup);
+    }
+
+    function onSignupAvatarPick(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingSignupAvatar = reader.result;
+        document.getElementById("signupAvatarPreview").innerHTML = `<img src="${pendingSignupAvatar}" alt="" />`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSignupSubmit() {
+      const name = document.getElementById("regName").value.trim();
+      const handle = normalizeHandle(document.getElementById("regHandle").value);
+      const pin = document.getElementById("regPin").value.trim();
+      const bio = document.getElementById("regBio").value.trim();
+
+      if (!name) {
+        showToast("اسم را وارد کنید");
+        return;
       }
-      return html;
+      if (!handle || handle.length < 2) {
+        showToast("آیدی معتبر وارد کنید");
+        return;
+      }
+      if (state.accounts[handle]) {
+        showToast("این آیدی قبلاً ثبت شده است");
+        return;
+      }
+      if (!/^\d{6}$/.test(pin)) {
+        showToast("رمز باید دقیقاً ۶ رقم عددی باشد");
+        return;
+      }
+
+      const account = {
+        name,
+        handle,
+        pin,
+        bio,
+        story: "",
+        avatar: pendingSignupAvatar || ""
+      };
+
+      state.accounts[handle] = account;
+      state.currentUser = { ...account };
+      delete state.currentUser.pin;
+      saveState();
+      showToast("ثبت‌نام انجام شد");
+      enterAppShell();
     }
 
-    function renderEmojiPicker(containerId, targetInputId) {
-      const box = document.getElementById(containerId);
-      if (!box) return;
-      box.innerHTML = EMOJIS.map(em => `
-        <button type="button" class="emoji-btn" title="${em.label}" onclick="insertEmoji('${targetInputId}', '${em.code}')">
-          <svg width="22" height="22" viewBox="0 0 24 24"><use href="#${em.id}"/></svg>
-        </button>
-      `).join("");
+    function handleLoginSubmit() {
+      const handle = normalizeHandle(document.getElementById("loginHandle").value);
+      const pin = document.getElementById("loginPin").value.trim();
+      const acc = state.accounts[handle];
+
+      if (!acc || acc.pin !== pin) {
+        showToast("آیدی یا رمز اشتباه است");
+        return;
+      }
+
+      state.currentUser = { ...acc };
+      delete state.currentUser.pin;
+      saveState();
+      enterAppShell();
     }
 
-    function insertEmoji(inputId, code) {
-      const el = document.getElementById(inputId);
-      if (!el) return;
-      const start = el.selectionStart ?? el.value.length;
-      const end = el.selectionEnd ?? el.value.length;
-      el.value = el.value.slice(0, start) + code + el.value.slice(end);
-      el.focus();
-      el.setSelectionRange(start + code.length, start + code.length);
+    function logoutUser() {
+      state.currentUser = null;
+      saveState();
+      document.getElementById("mainShell").classList.remove("active");
+      document.getElementById("authScreen").classList.add("active");
+      switchAuthMode("login");
+    }
+
+    function enterAppShell() {
+      document.getElementById("authScreen").classList.remove("active");
+      document.getElementById("mainShell").classList.add("active");
+      renderHome();
+      initSupabase();
     }
 
     function mapDbRowToPost(row) {
       const meta = row.canvas_json || {};
+      const handle = row.author || "";
+      const authorName = meta.authorName || handle.replace("@", "");
+      if (handle && !state.accounts[handle]) {
+        state.accounts[handle] = {
+          name: authorName,
+          handle,
+          pin: "",
+          bio: meta.bio || "",
+          story: meta.story || "",
+          avatar: meta.avatar || ""
+        };
+      }
       return {
         id: row.id,
-        authorName: meta.authorName || row.author || "کاربر",
-        authorHandle: row.author || "@user",
+        authorHandle: handle,
+        authorName,
         title: row.title || "",
         body: meta.body || row.svg_data || "",
         theme: meta.theme || "theme-aurora",
-        visibility: meta.visibility || "public",
         likes: Number(meta.likes || 0),
-        liked: false,
+        liked: Boolean(meta.liked),
         createdAt: row.created_at ? new Date(row.created_at).getTime() : Date.now()
       };
     }
@@ -948,180 +1748,340 @@
     async function initSupabase() {
       const badge = document.getElementById("connStatus");
       if (!SUPABASE_CONFIG.url || !SUPABASE_CONFIG.key || !window.supabase) {
-        badge.textContent = "خطا در پیکربندی";
+        badge.textContent = "آفلاین";
         return;
       }
-
       try {
         sbClient = window.supabase.createClient(SUPABASE_CONFIG.url, SUPABASE_CONFIG.key);
         const { error } = await sbClient.from("designs").select("id").limit(1);
         if (error) throw error;
-
-        isOnline = true;
-        badge.textContent = "آنلاین · متصل به سرور";
+        badge.textContent = "آنلاین";
         badge.classList.add("online");
-
-        await fetchOnlineData();
+        await syncFromServer();
         subscribeRealtime();
-      } catch (err) {
-        console.error(err);
-        badge.textContent = "خطا در اتصال";
+      } catch {
+        badge.textContent = "آفلاین";
       }
     }
 
-    async function fetchOnlineData() {
+    async function syncFromServer() {
       if (!sbClient) return;
-
-      const [postsRes, msgsRes] = await Promise.all([
-        sbClient.from("designs").select("*").order("created_at", { ascending: false }).limit(100),
-        sbClient.from("messages").select("*").order("created_at", { ascending: true }).limit(200)
+      const [pRes, mRes] = await Promise.all([
+        sbClient.from("designs").select("*").order("created_at", { ascending: false }).limit(150),
+        sbClient.from("messages").select("*").order("created_at", { ascending: true }).limit(300)
       ]);
-
-      if (!postsRes.error && Array.isArray(postsRes.data)) {
-        state.posts = postsRes.data.map(mapDbRowToPost);
+      if (!pRes.error && Array.isArray(pRes.data)) {
+        state.posts = pRes.data.map(mapDbRowToPost);
       }
-
-      if (!msgsRes.error && Array.isArray(msgsRes.data)) {
-        state.messages = msgsRes.data;
+      if (!mRes.error && Array.isArray(mRes.data)) {
+        state.messages = mRes.data;
+        state.messages.forEach(m => {
+          [m.sender_handle, m.receiver_handle].forEach(h => {
+            if (h && !state.accounts[h]) {
+              state.accounts[h] = { name: h.replace("@", ""), handle: h, pin: "", bio: "", story: "", avatar: "" };
+            }
+          });
+        });
       }
-
       saveState();
-      refreshCurrentView();
+      renderAllActive();
     }
 
     function subscribeRealtime() {
       if (!sbClient) return;
-
       sbClient
-        .channel("textgram-live")
+        .channel("zeuc-gram-live")
         .on("postgres_changes", { event: "*", schema: "public", table: "designs" }, () => {
-          fetchOnlineData();
+          syncFromServer();
         })
         .on("postgres_changes", { event: "INSERT", schema: "public", table: "messages" }, (payload) => {
-          if (payload.new && !state.messages.some(m => m.id === payload.new.id)) {
+          if (payload.new && !state.messages.some(x => x.id === payload.new.id)) {
             state.messages.push(payload.new);
             saveState();
             if (document.getElementById("view-chat").classList.contains("active")) {
-              renderChatUsers();
-              renderChatMessages();
+              renderChatContacts();
+              renderDirectMessages();
             }
           }
         })
         .subscribe();
     }
 
-    function refreshCurrentView() {
-      const activeId = document.querySelector(".view.active")?.id;
-      if (activeId === "view-home") renderHome();
-      if (activeId === "view-explore") renderExplore();
-      if (activeId === "view-chat") {
-        renderChatUsers();
-        renderChatMessages();
-      }
-      if (activeId === "view-profile") renderMyProfile();
-    }
-
-    function switchView(viewName, btnEl) {
+    function switchTab(tab, btnEl) {
       document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-      document.getElementById("view-" + viewName)?.classList.add("active");
-
+      document.getElementById("view-" + tab)?.classList.add("active");
       document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
 
-      if (viewName === "home") renderHome();
-      if (viewName === "explore") {
-        if (!randomOrder.length) shuffleRandomPosts(false);
+      if (tab === "home") renderHome();
+      if (tab === "explore") {
+        if (!randomIds.length) shuffleExplore(false);
         renderExplore();
       }
-      if (viewName === "chat") {
-        renderChatUsers();
-        renderChatMessages();
+      if (tab === "chat") {
+        renderChatContacts();
+        renderDirectMessages();
       }
-      if (viewName === "settings") fillSettingsForm();
-      if (viewName === "profile") renderMyProfile();
+      if (tab === "settings") fillSettings();
+      if (tab === "profile") renderMyProfile();
     }
 
-    function toggleFollow(handle) {
+    function renderAllActive() {
+      const cur = document.querySelector(".view.active")?.id;
+      if (cur === "view-home") renderHome();
+      if (cur === "view-explore") renderExplore();
+      if (cur === "view-chat") {
+        renderChatContacts();
+        renderDirectMessages();
+      }
+      if (cur === "view-profile") renderMyProfile();
+    }
+
+    function getAllUsers() {
+      return Object.values(state.accounts);
+    }
+
+    function getFollowersOf(handle) {
+      if (handle === state.currentUser?.handle) {
+        return getAllUsers()
+          .filter(u => u.handle !== handle)
+          .slice(0, state.following.length)
+          .map(u => u.handle);
+      }
+      return state.following.includes(handle) ? [state.currentUser.handle] : [];
+    }
+
+    function getFollowingOf(handle) {
+      if (handle === state.currentUser?.handle) return [...state.following];
+      return [];
+    }
+
+    function toggleFollowUser(handle) {
+      if (!handle || handle === state.currentUser?.handle) return;
       const idx = state.following.indexOf(handle);
       if (idx === -1) {
         state.following.push(handle);
         showToast("دنبال شد");
       } else {
         state.following.splice(idx, 1);
-        showToast("لغو دنبال کردن");
+        showToast("لغو شد");
       }
       saveState();
-      refreshCurrentView();
+      renderAllActive();
+      if (document.getElementById("view-user-page").classList.contains("active")) {
+        openUserPage(handle);
+      }
     }
 
-    async function toggleLike(postId) {
-      const post = state.posts.find(p => p.id === postId);
-      if (!post) return;
-      post.liked = !post.liked;
-      post.likes += post.liked ? 1 : -1;
-      if (post.likes < 0) post.likes = 0;
-      saveState();
-      refreshCurrentView();
+    function openStoryModal(handle) {
+      const u = state.accounts[handle] || { name: handle.replace("@", ""), handle, story: "" };
+      const modal = document.getElementById("infoModal");
+      const body = document.getElementById("infoModalBody");
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="user-trigger" onclick="closeInfoModal(); openUserPage('${escapeHtml(u.handle)}')">
+            <div class="mini-avatar">${escapeHtml((u.name || "U").slice(0, 1))}</div>
+            <div class="user-meta">
+              <div class="name">${escapeHtml(u.name)}</div>
+              <div class="handle" dir="ltr">${escapeHtml(u.handle)}</div>
+            </div>
+          </div>
+          <button class="chip-btn" onclick="closeInfoModal()">بستن</button>
+        </div>
+        <div class="story-stage theme-aurora">
+          <div class="post-body" style="text-align:center; font-size:18px;">
+            ${u.story ? renderTextWithEmojis(u.story) : ""}
+          </div>
+        </div>
+      `;
+      modal.classList.add("open");
+    }
 
+    function openFollowersModal(handle) {
+      renderUserListModal("فالورها", getFollowersOf(handle));
+    }
+
+    function openFollowingModal(handle) {
+      renderUserListModal("فالوینگ‌ها", getFollowingOf(handle));
+    }
+
+    function renderUserListModal(title, handles) {
+      const modal = document.getElementById("infoModal");
+      const body = document.getElementById("infoModalBody");
+      const rows = handles.length
+        ? handles.map(h => {
+            const u = state.accounts[h] || { name: h.replace("@", ""), handle: h };
+            return `
+              <div class="tg-contact-row" onclick="closeInfoModal(); openUserPage('${escapeHtml(u.handle)}')">
+                <div class="user-trigger">
+                  <div class="mini-avatar">${escapeHtml((u.name || "U").slice(0, 1))}</div>
+                  <div class="user-meta">
+                    <div class="name">${escapeHtml(u.name)}</div>
+                    <div class="handle" dir="ltr">${escapeHtml(u.handle)}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")
+        : `<div class="empty"></div>`;
+
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong>${title}</strong>
+          <button class="chip-btn" onclick="closeInfoModal()">بستن</button>
+        </div>
+        <div class="tg-contacts">${rows}</div>
+      `;
+      modal.classList.add("open");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("infoModal").classList.remove("open");
+    }
+
+    function openUserPage(handle) {
+      if (!handle) return;
+      if (handle === state.currentUser?.handle) {
+        const btn = document.querySelector('.nav-item[data-view="profile"]');
+        switchTab("profile", btn);
+        return;
+      }
+      const activeSection = document.querySelector(".view.active");
+      if (activeSection && activeSection.id !== "view-user-page") {
+        previousView = activeSection.id.replace("view-", "");
+      }
+
+      if (!state.accounts[handle]) {
+        state.accounts[handle] = { name: handle.replace("@", ""), handle, pin: "", bio: "", story: "", avatar: "" };
+      }
+      const u = state.accounts[handle];
+      const isF = state.following.includes(handle);
+      const userPosts = state.posts.filter(p => p.authorHandle === handle);
+
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById("view-user-page").classList.add("active");
+
+      document.getElementById("targetUserCard").innerHTML = `
+        <div class="profile-top">
+          <div class="profile-info-left" onclick="openStoryModal('${escapeHtml(u.handle)}')">
+            <div class="avatar-lg">
+              <div class="avatar-lg-inner">${escapeHtml((u.name || "U").slice(0, 1))}</div>
+            </div>
+            <div>
+              <div style="font-size:16px; font-weight:800;">${escapeHtml(u.name)}</div>
+              <div style="font-size:12px; color:var(--muted);" dir="ltr">${escapeHtml(u.handle)}</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:3px;">${escapeHtml(u.bio)}</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="follow-pill ${isF ? "following" : ""}" onclick="toggleFollowUser('${escapeHtml(u.handle)}')">
+              ${isF ? "دنبال‌شده" : "دنبال کردن"}
+            </button>
+            <button class="chip-btn" onclick="startDirectWith('${escapeHtml(u.handle)}')">دایرکت</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val">${userPosts.length}</div>
+            <div class="stat-key">پست</div>
+          </div>
+          <div class="stat-box" onclick="openFollowersModal('${escapeHtml(u.handle)}')">
+            <div class="stat-val">${getFollowersOf(u.handle).length}</div>
+            <div class="stat-key">فالور</div>
+          </div>
+          <div class="stat-box" onclick="openFollowingModal('${escapeHtml(u.handle)}')">
+            <div class="stat-val">${getFollowingOf(u.handle).length}</div>
+            <div class="stat-key">فالوینگ</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("targetUserPosts").innerHTML = userPosts.length
+        ? userPosts.map(p => renderPostCard(p)).join("")
+        : `<div class="empty"></div>`;
+    }
+
+    function backFromUserPage() {
+      const btn = document.querySelector(`.nav-item[data-view="${previousView}"]`);
+      switchTab(previousView, btn);
+    }
+
+    function startDirectWith(handle) {
+      state.activeChatHandle = handle;
+      saveState();
+      const btn = document.querySelector('.nav-item[data-view="chat"]');
+      switchTab("chat", btn);
+    }
+
+    async function toggleLikePost(postId) {
+      const p = state.posts.find(x => x.id === postId);
+      if (!p) return;
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      if (p.likes < 0) p.likes = 0;
+      saveState();
+      renderAllActive();
       if (sbClient) {
         await sbClient
           .from("designs")
           .update({
             canvas_json: {
-              authorName: post.authorName,
-              body: post.body,
-              theme: post.theme,
-              visibility: post.visibility,
-              likes: post.likes
+              authorName: p.authorName,
+              body: p.body,
+              theme: p.theme,
+              likes: p.likes
             }
           })
-          .eq("id", post.id);
+          .eq("id", p.id);
       }
     }
 
-    function renderPostCard(post, { showOwnerActions = false } = {}) {
-      const isMe = post.authorHandle === state.profile.handle;
-      const isFollowing = state.following.includes(post.authorHandle);
-      const avatarSrc = isMe ? state.profile.avatar : "";
-      const displayName = isMe ? state.profile.name : (post.authorName || post.authorHandle);
-      const timeText = new Date(post.createdAt || Date.now()).toLocaleTimeString("fa-IR", {
-        hour: "2-digit",
-        minute: "2-digit"
-      });
+    function renderPostCard(post, isOwner = false) {
+      const u = state.accounts[post.authorHandle] || { name: post.authorName || post.authorHandle, handle: post.authorHandle };
+      const isMe = post.authorHandle === state.currentUser?.handle;
+      const isF = state.following.includes(post.authorHandle);
+      const avatarSrc = isMe ? state.currentUser.avatar : u.avatar;
 
       return `
         <article class="post-card">
           <div class="post-head">
-            <div class="post-author">
+            <div class="user-trigger" onclick="openUserPage('${escapeHtml(post.authorHandle)}')">
               <div class="mini-avatar">
-                ${avatarSrc ? `<img src="${avatarSrc}" alt="" />` : escapeHtml((displayName || "ک").slice(0, 1))}
+                ${avatarSrc ? `<img src="${avatarSrc}" alt="" />` : escapeHtml((u.name || "U").slice(0, 1))}
               </div>
-              <div class="author-meta">
-                <div class="name">${escapeHtml(displayName)}</div>
-                <div class="sub">${escapeHtml(post.authorHandle)} · ${timeText}</div>
+              <div class="user-meta">
+                <div class="name">${escapeHtml(u.name)}</div>
+                <div class="handle" dir="ltr">${escapeHtml(post.authorHandle)}</div>
               </div>
             </div>
             ${!isMe ? `
-              <button class="follow-btn ${isFollowing ? "following" : ""}" onclick="toggleFollow('${escapeHtml(post.authorHandle)}')">
-                ${isFollowing ? "دنبال‌شده" : "دنبال کردن"}
+              <button class="follow-pill ${isF ? "following" : ""}" onclick="toggleFollowUser('${escapeHtml(post.authorHandle)}')">
+                ${isF ? "دنبال‌شده" : "دنبال کردن"}
               </button>
             ` : ""}
           </div>
 
           <div class="text-canvas ${escapeHtml(post.theme || "theme-aurora")}">
             ${post.title ? `<h3 class="post-title">${escapeHtml(post.title)}</h3>` : ""}
-            <div class="post-body">${formatTextWithSvgEmojis(post.body)}</div>
+            <div class="post-body">${renderTextWithEmojis(post.body)}</div>
           </div>
 
-          <div class="post-footer">
-            <button class="icon-action ${post.liked ? "liked" : ""}" onclick="toggleLike('${post.id}')">
-              <svg width="18" height="18" viewBox="0 0 24 24"><use href="#em-heart"/></svg>
-              <span>${post.likes || 0}</span>
-            </button>
-            ${(showOwnerActions || isMe) ? `
-              <div class="post-owner-btns">
-                <button class="mini-btn" onclick="startEditPost('${post.id}')">ادیت</button>
-                <button class="mini-btn danger" onclick="deletePost('${post.id}')">حذف</button>
+          <div class="post-actions">
+            <div style="display:flex; gap:12px;">
+              <button class="action-btn" onclick="toggleLikePost('${post.id}')">
+                <span>${post.liked ? "♥" : "♡"}</span>
+                <span>${post.likes || 0}</span>
+              </button>
+              ${!isMe ? `
+                <button class="action-btn" onclick="startDirectWith('${escapeHtml(post.authorHandle)}')">
+                  <svg width="18" height="18" viewBox="0 0 24 24"><use href="#icon-chat"/></svg>
+                </button>
+              ` : ""}
+            </div>
+            ${(isOwner || isMe) ? `
+              <div class="owner-actions">
+                <button class="chip-btn" onclick="editPost('${post.id}')">ادیت</button>
+                <button class="chip-btn danger" onclick="deletePost('${post.id}')">حذف</button>
               </div>
             ` : ""}
           </div>
@@ -1129,403 +2089,386 @@
       `;
     }
 
-    function getKnownUsers() {
-      const map = new Map();
-      SAMPLE_USERS.forEach(u => map.set(u.handle, u));
-      state.posts.forEach(p => {
-        if (p.authorHandle && p.authorHandle !== state.profile.handle) {
-          map.set(p.authorHandle, {
-            id: p.authorHandle,
-            name: p.authorName || p.authorHandle,
-            handle: p.authorHandle
-          });
-        }
-      });
-      state.messages.forEach(m => {
-        [m.sender_handle, m.receiver_handle].forEach(h => {
-          if (h && h !== state.profile.handle && !map.has(h)) {
-            map.set(h, { id: h, name: h.replace("@", ""), handle: h });
-          }
-        });
-      });
-      return Array.from(map.values());
-    }
-
     function renderHome() {
-      const users = getKnownUsers();
-      const strip = document.getElementById("followingStrip");
+      const users = getAllUsers();
+      const strip = document.getElementById("storiesBar");
       strip.innerHTML = users.map(u => {
-        const isF = state.following.includes(u.handle);
+        const isF = state.following.includes(u.handle) || u.handle === state.currentUser?.handle;
         return `
-          <div class="follow-chip" onclick="toggleFollow('${escapeHtml(u.handle)}')">
-            <div class="follow-ring ${isF ? "" : "unfollowed"}">
-              <div class="follow-avatar">${escapeHtml(u.name.slice(0, 1))}</div>
+          <div class="story-item" onclick="openStoryModal('${escapeHtml(u.handle)}')">
+            <div class="story-ring ${isF ? "" : "seen"}">
+              <div class="story-avatar">
+                ${u.avatar ? `<img src="${u.avatar}" alt="" />` : escapeHtml((u.name || "U").slice(0, 1))}
+              </div>
             </div>
-            <span class="follow-name">${escapeHtml(u.name)}</span>
+            <span class="story-label">${escapeHtml(u.name)}</span>
           </div>
         `;
       }).join("");
 
       const feed = document.getElementById("homeFeed");
-      const followingPosts = state.posts
-        .filter(p => state.following.includes(p.authorHandle) || p.authorHandle === state.profile.handle)
+      const items = state.posts
+        .filter(p => state.following.includes(p.authorHandle) || p.authorHandle === state.currentUser?.handle)
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-      if (!followingPosts.length) {
-        feed.innerHTML = `<div class="empty-state">هنوز پستی در فید نیست. از تب «پیج من» اولین پست آنلاین خودت را منتشر کن!</div>`;
-        return;
-      }
-      feed.innerHTML = followingPosts.map(p => renderPostCard(p)).join("");
+      feed.innerHTML = items.length ? items.map(p => renderPostCard(p)).join("") : `<div class="empty"></div>`;
     }
 
-    function shuffleRandomPosts(notify = true) {
+    function shuffleExplore(notify = true) {
       const ids = state.posts.map(p => p.id);
       for (let i = ids.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [ids[i], ids[j]] = [ids[j], ids[i]];
       }
-      randomOrder = ids;
+      randomIds = ids;
       renderExplore();
-      if (notify) showToast("پست‌های رندوم بروزرسانی شدند");
+      if (notify) showToast("بروزرسانی شد");
     }
 
     function renderExplore() {
       const q = (document.getElementById("exploreSearch")?.value || "").trim().toLowerCase();
       const map = new Map(state.posts.map(p => [p.id, p]));
-      const ordered = (randomOrder.length ? randomOrder : state.posts.map(p => p.id))
+      const list = (randomIds.length ? randomIds : state.posts.map(p => p.id))
         .map(id => map.get(id))
-        .filter(Boolean);
+        .filter(Boolean)
+        .filter(p =>
+          !q ||
+          (p.title || "").toLowerCase().includes(q) ||
+          (p.body || "").toLowerCase().includes(q) ||
+          (p.authorHandle || "").toLowerCase().includes(q) ||
+          (p.authorName || "").toLowerCase().includes(q)
+        );
 
-      const filtered = q
-        ? ordered.filter(p =>
-            (p.title || "").toLowerCase().includes(q) ||
-            (p.body || "").toLowerCase().includes(q) ||
-            (p.authorName || "").toLowerCase().includes(q) ||
-            (p.authorHandle || "").toLowerCase().includes(q)
-          )
-        : ordered;
-
-      const feed = document.getElementById("exploreFeed");
-      if (!filtered.length) {
-        feed.innerHTML = `<div class="empty-state">هنوز پستی برای نمایش وجود ندارد.</div>`;
-        return;
-      }
-      feed.innerHTML = filtered.map(p => renderPostCard(p)).join("");
+      document.getElementById("exploreFeed").innerHTML = list.length
+        ? list.map(p => renderPostCard(p)).join("")
+        : `<div class="empty"></div>`;
     }
 
-    function renderChatUsers() {
+    function renderChatContacts() {
       const rawQ = (document.getElementById("chatSearch")?.value || "").trim();
       const q = rawQ.toLowerCase();
-      const users = getKnownUsers();
+      const me = state.currentUser?.handle || "";
+      const users = getAllUsers().filter(u => u.handle !== me);
 
-      if (rawQ.startsWith("@") && rawQ.length > 2 && !users.some(u => u.handle.toLowerCase() === q)) {
-        users.unshift({ id: rawQ, name: rawQ.replace("@", ""), handle: rawQ });
+      if (rawQ.startsWith("@") && rawQ.length > 1 && !users.some(u => u.handle.toLowerCase() === q)) {
+        users.unshift({ name: rawQ.replace("@", ""), handle: rawQ, bio: "", story: "", avatar: "" });
       }
 
       const filtered = users.filter(u =>
         !q || u.name.toLowerCase().includes(q) || u.handle.toLowerCase().includes(q)
       );
 
-      const listEl = document.getElementById("chatUserList");
-      if (!filtered.length) {
-        listEl.innerHTML = `<span style="font-size:12px; color:var(--muted);">آیدی را با @ وارد کن تا چت شروع شود</span>`;
-        return;
-      }
-
-      if (!filtered.some(u => u.handle === state.activeChatHandle)) {
+      if (filtered.length && !filtered.some(u => u.handle === state.activeChatHandle)) {
         state.activeChatHandle = filtered[0].handle;
       }
 
-      listEl.innerHTML = filtered.map(u => `
-        <div class="user-chip ${u.handle === state.activeChatHandle ? "active" : ""}" onclick="selectChatUser('${escapeHtml(u.handle)}')">
-          <div class="mini-avatar" style="width:28px;height:28px;font-size:12px;">${escapeHtml(u.name.slice(0, 1))}</div>
-          <div>
-            <div>${escapeHtml(u.name)}</div>
-            <div style="font-size:10px;color:var(--muted);" dir="ltr">${escapeHtml(u.handle)}</div>
+      document.getElementById("chatContacts").innerHTML = filtered.slice(0, 6).map(u => `
+        <div class="tg-contact-row ${u.handle === state.activeChatHandle ? "active" : ""}" onclick="selectChat('${escapeHtml(u.handle)}')">
+          <div class="user-trigger" onclick="event.stopPropagation(); openUserPage('${escapeHtml(u.handle)}')">
+            <div class="mini-avatar">${escapeHtml((u.name || "U").slice(0, 1))}</div>
+            <div class="user-meta">
+              <div class="name">${escapeHtml(u.name)}</div>
+              <div class="handle" dir="ltr">${escapeHtml(u.handle)}</div>
+            </div>
           </div>
+          <span style="font-size:11px; color:var(--tg); font-weight:700;">چت</span>
         </div>
       `).join("");
 
-      const activeUser = filtered.find(u => u.handle === state.activeChatHandle);
-      document.getElementById("activeChatTitle").textContent = activeUser ? activeUser.name : "";
-      document.getElementById("activeChatHandle").textContent = activeUser ? activeUser.handle : "";
+      const active = state.accounts[state.activeChatHandle] || {
+        name: state.activeChatHandle ? state.activeChatHandle.replace("@", "") : "",
+        handle: state.activeChatHandle || ""
+      };
+      document.getElementById("tgHeaderName").textContent = active.name;
+      document.getElementById("tgHeaderHandle").textContent = active.handle;
+      document.getElementById("tgHeaderAvatar").textContent = (active.name || "U").slice(0, 1);
     }
 
-    function selectChatUser(handle) {
+    function selectChat(handle) {
       state.activeChatHandle = handle;
       saveState();
-      renderChatUsers();
-      renderChatMessages();
+      renderChatContacts();
+      renderDirectMessages();
     }
 
-    function renderChatMessages() {
-      const box = document.getElementById("chatMessages");
-      const me = state.profile.handle;
+    function renderDirectMessages() {
+      const box = document.getElementById("tgMessages");
+      const me = state.currentUser?.handle;
       const other = state.activeChatHandle;
+      if (!me || !other) {
+        box.innerHTML = `<div class="empty"></div>`;
+        return;
+      }
 
       const conv = state.messages.filter(m =>
         (m.sender_handle === me && m.receiver_handle === other) ||
         (m.sender_handle === other && m.receiver_handle === me)
       );
 
-      if (!conv.length) {
-        box.innerHTML = `<div class="empty-state">هنوز پیامی بین شما و ${escapeHtml(other)} ثبت نشده است.</div>`;
-        return;
-      }
-
-      box.innerHTML = conv.map(m => {
-        const isMine = m.sender_handle === me;
-        const t = m.created_at
-          ? new Date(m.created_at).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })
-          : "";
-        return `
-          <div class="msg ${isMine ? "me" : "them"}">
-            <div>${formatTextWithSvgEmojis(m.body)}</div>
-            <span class="msg-time">${escapeHtml(t)}</span>
-          </div>
-        `;
-      }).join("");
+      box.innerHTML = conv.length
+        ? conv.map(m => {
+            const out = m.sender_handle === me;
+            const t = m.created_at
+              ? new Date(m.created_at).toLocaleTimeString("fa-IR", { hour: "2-digit", minute: "2-digit" })
+              : "";
+            return `
+              <div class="tg-bubble ${out ? "out" : "in"}">
+                <div>${renderTextWithEmojis(m.body)}</div>
+                <span class="tg-time">${escapeHtml(t)}</span>
+              </div>
+            `;
+          }).join("")
+        : `<div class="empty"></div>`;
       box.scrollTop = box.scrollHeight;
     }
 
-    async function sendChatMessage() {
-      const input = document.getElementById("chatInput");
+    async function sendDirectMessage() {
+      const input = document.getElementById("tgInput");
       const body = input.value.trim();
-      if (!body || !state.activeChatHandle) return;
+      const target = state.activeChatHandle;
+      const me = state.currentUser?.handle;
+      if (!body || !target || !me) return;
 
-      const msgPayload = {
-        sender_handle: state.profile.handle,
-        receiver_handle: state.activeChatHandle,
+      input.value = "";
+      const payload = {
+        sender_handle: me,
+        receiver_handle: target,
         body
       };
 
-      input.value = "";
-
       if (sbClient) {
-        const { data, error } = await sbClient.from("messages").insert(msgPayload).select().single();
-        if (error) {
-          showToast("خطا در ارسال پیام");
-          return;
-        }
-        if (data && !state.messages.some(m => m.id === data.id)) {
+        const { data, error } = await sbClient.from("messages").insert(payload).select().single();
+        if (!error && data && !state.messages.some(m => m.id === data.id)) {
           state.messages.push(data);
         }
       } else {
         state.messages.push({
-          id: "local_" + Date.now(),
-          ...msgPayload,
+          id: "m_" + Date.now(),
+          ...payload,
           created_at: new Date().toISOString()
         });
       }
 
       saveState();
-      renderChatMessages();
+      renderDirectMessages();
     }
 
-    function renderAvatarContent(container, avatarData, fallbackText) {
-      if (avatarData) {
-        container.innerHTML = `<img src="${avatarData}" alt="avatar" />`;
-      } else {
-        container.textContent = (fallbackText || "U").trim().slice(0, 1);
+    function toggleEmojiPicker() {
+      const panel = document.getElementById("emojiPickerPanel");
+      panel.classList.toggle("open");
+      if (panel.classList.contains("open")) {
+        renderEmojiCategories();
+        renderEmojiGrid();
       }
     }
 
-    function fillSettingsForm() {
-      document.getElementById("setNameInput").value = state.profile.name || "";
-      document.getElementById("setHandleInput").value = state.profile.handle || "";
-      document.getElementById("setPassInput").value = "";
-      renderAvatarContent(
-        document.getElementById("settingsAvatarPreview"),
-        state.profile.avatar,
-        state.profile.name
-      );
+    function renderEmojiCategories() {
+      document.getElementById("emojiCatsBar").innerHTML = EMOJI_CATEGORIES.map(c => `
+        <button type="button" class="cat-btn ${c.id === activeEmojiCat ? "active" : ""}" onclick="selectEmojiCategory('${c.id}')">
+          ${c.label}
+        </button>
+      `).join("");
     }
 
-    function handleAvatarChange(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
+    function selectEmojiCategory(catId) {
+      activeEmojiCat = catId;
+      renderEmojiCategories();
+      renderEmojiGrid();
+    }
+
+    function renderEmojiGrid() {
+      const list = EMOJI_ITEMS.filter(e => e.cat === activeEmojiCat);
+      document.getElementById("emojiGrid").innerHTML = list.map(e => `
+        <button type="button" class="emoji-cell" onclick="appendEmojiToInput('${e.code}')">
+          <svg width="24" height="24" viewBox="0 0 24 24"><use href="#${e.id}"/></svg>
+        </button>
+      `).join("");
+    }
+
+    function appendEmojiToInput(code) {
+      const input = document.getElementById("tgInput");
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      input.value = input.value.slice(0, start) + code + input.value.slice(end);
+      input.focus();
+      input.setSelectionRange(start + code.length, start + code.length);
+    }
+
+    function fillSettings() {
+      if (!state.currentUser) return;
+      document.getElementById("setName").value = state.currentUser.name || "";
+      document.getElementById("setBio").value = state.currentUser.bio || "";
+      document.getElementById("setStory").value = state.currentUser.story || "";
+      const box = document.getElementById("setAvatarBox");
+      box.innerHTML = state.currentUser.avatar
+        ? `<img src="${state.currentUser.avatar}" alt="" />`
+        : escapeHtml((state.currentUser.name || "U").slice(0, 1));
+    }
+
+    function onAvatarSelected(ev) {
+      const file = ev.target.files?.[0];
+      if (!file || !state.currentUser) return;
       const reader = new FileReader();
       reader.onload = () => {
-        state.profile.avatar = reader.result;
+        state.currentUser.avatar = reader.result;
+        if (state.accounts[state.currentUser.handle]) {
+          state.accounts[state.currentUser.handle].avatar = reader.result;
+        }
         saveState();
-        fillSettingsForm();
+        fillSettings();
         renderMyProfile();
-        showToast("عکس پروفایل تغییر کرد");
       };
       reader.readAsDataURL(file);
     }
 
     function saveProfileSettings() {
-      const name = document.getElementById("setNameInput").value.trim();
-      let handle = document.getElementById("setHandleInput").value.trim();
-      const pass = document.getElementById("setPassInput").value;
+      if (!state.currentUser) return;
+      const name = document.getElementById("setName").value.trim();
+      const bio = document.getElementById("setBio").value.trim();
+      const story = document.getElementById("setStory").value.trim();
 
-      if (!name) {
-        showToast("نام نمایشی را وارد کن");
-        return;
+      if (name) state.currentUser.name = name;
+      state.currentUser.bio = bio;
+      state.currentUser.story = story;
+
+      if (state.accounts[state.currentUser.handle]) {
+        Object.assign(state.accounts[state.currentUser.handle], {
+          name: state.currentUser.name,
+          bio,
+          story
+        });
       }
-      if (handle && !handle.startsWith("@")) handle = "@" + handle;
-
-      state.profile.name = name;
-      if (handle) state.profile.handle = handle;
-      if (pass) state.profile.password = pass;
 
       saveState();
       renderMyProfile();
-      showToast("تنظیمات پروفایل ذخیره شد");
+      showToast("ذخیره شد");
     }
 
-    async function submitPost() {
-      const title = document.getElementById("postTitleInput").value.trim();
-      const body = document.getElementById("postBodyInput").value.trim();
-      const theme = document.getElementById("postThemeSelect").value;
-      const visibility = document.getElementById("postVisibilitySelect").value;
+    function togglePostComposer() {
+      document.getElementById("postComposerDrawer").classList.toggle("open");
+    }
 
-      if (!body) {
-        showToast("متن پست را بنویس");
-        return;
-      }
+    function closePostComposer() {
+      state.editingPostId = null;
+      document.getElementById("newPostTitle").value = "";
+      document.getElementById("newPostBody").value = "";
+      document.getElementById("savePostBtn").textContent = "ثبت پست";
+      document.getElementById("postComposerDrawer").classList.remove("open");
+    }
 
-      const canvasJson = {
-        authorName: state.profile.name,
+    async function publishOrUpdatePost() {
+      if (!state.currentUser) return;
+      const title = document.getElementById("newPostTitle").value.trim();
+      const body = document.getElementById("newPostBody").value.trim();
+      const theme = document.getElementById("newPostTheme").value;
+      if (!body) return;
+
+      const meta = {
+        authorName: state.currentUser.name,
         body,
         theme,
-        visibility,
         likes: 0
       };
 
       if (state.editingPostId) {
-        const existing = state.posts.find(p => p.id === state.editingPostId);
-        if (existing) {
-          canvasJson.likes = existing.likes || 0;
-          existing.title = title;
-          existing.body = body;
-          existing.theme = theme;
-          existing.visibility = visibility;
-
+        const p = state.posts.find(x => x.id === state.editingPostId);
+        if (p) {
+          meta.likes = p.likes || 0;
+          p.title = title;
+          p.body = body;
+          p.theme = theme;
           if (sbClient) {
             await sbClient
               .from("designs")
-              .update({
-                title: title || "پست متنی",
-                svg_data: body,
-                canvas_json: canvasJson
-              })
-              .eq("id", existing.id);
+              .update({ title: title || "", svg_data: body, canvas_json: meta })
+              .eq("id", p.id);
           }
         }
-        cancelEditPost();
-        showToast("پست ویرایش شد");
+        closePostComposer();
       } else {
         if (sbClient) {
           const { data, error } = await sbClient
             .from("designs")
             .insert({
-              title: title || "پست متنی",
-              author: state.profile.handle,
+              title: title || "",
+              author: state.currentUser.handle,
               svg_data: body,
-              canvas_json: canvasJson
+              canvas_json: meta
             })
             .select()
             .single();
-
-          if (error) {
-            showToast("خطا در انتشار آنلاین پست");
-            return;
-          }
-          if (data) {
+          if (!error && data) {
             state.posts.unshift(mapDbRowToPost(data));
           }
         } else {
           state.posts.unshift({
             id: "p_" + Date.now(),
-            authorName: state.profile.name,
-            authorHandle: state.profile.handle,
+            authorHandle: state.currentUser.handle,
+            authorName: state.currentUser.name,
             title,
             body,
             theme,
-            visibility,
             likes: 0,
             liked: false,
             createdAt: Date.now()
           });
         }
-        showToast("پست منتشر شد");
+        closePostComposer();
       }
 
-      document.getElementById("postTitleInput").value = "";
-      document.getElementById("postBodyInput").value = "";
       saveState();
       renderMyProfile();
       renderHome();
+      showToast("منتشر شد");
     }
 
-    function startEditPost(postId) {
-      const p = state.posts.find(item => item.id === postId);
+    function editPost(postId) {
+      const p = state.posts.find(x => x.id === postId);
       if (!p) return;
-      switchView("profile", document.querySelector('.nav-item[data-view="profile"]'));
+      const btn = document.querySelector('.nav-item[data-view="profile"]');
+      switchTab("profile", btn);
       state.editingPostId = postId;
-      document.getElementById("composerTitle").textContent = "ویرایش پست";
-      document.getElementById("publishPostBtn").textContent = "ذخیره ویرایش";
-      document.getElementById("cancelEditBtn").style.display = "inline-flex";
-      document.getElementById("postTitleInput").value = p.title || "";
-      document.getElementById("postBodyInput").value = p.body || "";
-      document.getElementById("postThemeSelect").value = p.theme || "theme-aurora";
-      document.getElementById("postVisibilitySelect").value = p.visibility || "public";
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function cancelEditPost() {
-      state.editingPostId = null;
-      document.getElementById("composerTitle").textContent = "انتشار پست متنی جدید";
-      document.getElementById("publishPostBtn").textContent = "انتشار پست";
-      document.getElementById("cancelEditBtn").style.display = "none";
-      document.getElementById("postTitleInput").value = "";
-      document.getElementById("postBodyInput").value = "";
+      document.getElementById("newPostTitle").value = p.title || "";
+      document.getElementById("newPostBody").value = p.body || "";
+      document.getElementById("newPostTheme").value = p.theme || "theme-aurora";
+      document.getElementById("savePostBtn").textContent = "ذخیره";
+      document.getElementById("postComposerDrawer").classList.add("open");
     }
 
     async function deletePost(postId) {
-      state.posts = state.posts.filter(p => p.id !== postId);
-      if (state.editingPostId === postId) cancelEditPost();
+      state.posts = state.posts.filter(x => x.id !== postId);
+      if (state.editingPostId === postId) closePostComposer();
       saveState();
-      refreshCurrentView();
-
+      renderAllActive();
       if (sbClient) {
         await sbClient.from("designs").delete().eq("id", postId);
       }
-      showToast("پست حذف شد");
+      showToast("حذف شد");
     }
 
     function renderMyProfile() {
-      renderAvatarContent(
-        document.getElementById("myAvatarPreview"),
-        state.profile.avatar,
-        state.profile.name
-      );
-      document.getElementById("myDisplayName").textContent = state.profile.name;
-      document.getElementById("myDisplayHandle").textContent = state.profile.handle;
+      if (!state.currentUser) return;
+      const box = document.getElementById("myAvatarBox");
+      box.innerHTML = state.currentUser.avatar
+        ? `<img src="${state.currentUser.avatar}" alt="" />`
+        : escapeHtml((state.currentUser.name || "U").slice(0, 1));
 
-      const myPosts = state.posts
-        .filter(p => p.authorHandle === state.profile.handle)
-        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      document.getElementById("myNameText").textContent = state.currentUser.name;
+      document.getElementById("myHandleText").textContent = state.currentUser.handle;
+      document.getElementById("myBioText").textContent = state.currentUser.bio || "";
 
-      const totalLikes = myPosts.reduce((sum, p) => sum + (p.likes || 0), 0);
-      document.getElementById("myPostsCount").textContent = myPosts.length;
-      document.getElementById("myFollowingCount").textContent = state.following.length;
-      document.getElementById("myLikesCount").textContent = totalLikes;
+      const mine = state.posts.filter(p => p.authorHandle === state.currentUser.handle);
+      document.getElementById("myPostCount").textContent = mine.length;
+      document.getElementById("myFollowerCount").textContent = getFollowersOf(state.currentUser.handle).length;
+      document.getElementById("myFollowingCount").textContent = getFollowingOf(state.currentUser.handle).length;
 
-      const listEl = document.getElementById("myPostsList");
-      if (!myPosts.length) {
-        listEl.innerHTML = `<div class="empty-state">هنوز پستی منتشر نکردی.</div>`;
-        return;
-      }
-      listEl.innerHTML = myPosts.map(p => renderPostCard(p, { showOwnerActions: true })).join("");
+      document.getElementById("myPostsFeed").innerHTML = mine.length
+        ? mine.map(p => renderPostCard(p, true)).join("")
+        : `<div class="empty"></div>`;
     }
 
-    renderEmojiPicker("postEmojiBar", "postBodyInput");
-    renderEmojiPicker("chatEmojiBar", "chatInput");
-    renderHome();
-    initSupabase();
+    buildThreeHundredSvgEmojis();
+    runSplashFlow();
   </script>
 </body>
 </html>
