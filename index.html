@@ -141,7 +141,6 @@
             padding-top: 122px;
         }
 
-        /* وضعیت اتصال بالا */
         .db-status-pill {
             display: inline-flex;
             align-items: center;
@@ -606,7 +605,6 @@
             transform: translateX(-4px);
         }
 
-        /* تولبار پایین استاندارد با رنگ نئونی روی لمس و حالت فعال */
         .bottom-navbar {
             position: fixed;
             bottom: 0;
@@ -713,7 +711,7 @@
 
         .post-stage {
             width: 100%;
-            padding: 20px 16px;
+            padding: 18px 16px;
             display: flex;
             flex-direction: column;
             gap: 14px;
@@ -769,19 +767,18 @@
             object-fit: cover;
         }
 
-        /* کادر ۳:۴ برای نمایش تصاویر پست‌ها */
+        /* حفظ ابعاد واقعی عکس‌ها بدون تغییر نسبت تصویر یا برش */
         .glass-media-image {
-            width: 100%;
-            max-width: 390px;
-            aspect-ratio: 3 / 4;
-            margin: 0 auto;
             display: block;
-            object-fit: cover;
-            object-position: center;
+            width: 100%;
+            max-width: 440px;
+            height: auto;
+            max-height: 75vh;
+            margin: 0 auto;
+            object-fit: contain;
             border-radius: 18px;
             border: 1px solid rgba(255, 255, 255, 0.2);
             box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-            background: rgba(0, 0, 0, 0.25);
         }
 
         .glass-audio-box {
@@ -917,7 +914,6 @@
             transform: translateY(-1px);
         }
 
-        /* پنجره کشویی ارسال پست (Bottom Sheet) */
         .share-sheet-backdrop {
             position: fixed;
             inset: 0;
@@ -1438,7 +1434,6 @@
             </div>
         </header>
 
-        <!-- کادر پخش و قطع زیر تولبار بالا -->
         <div id="now-playing-bar" class="glass-3d">
             <div class="np-info" onclick="focusActiveMediaPost()">
                 <div class="np-title" id="np-title-text">در حال پخش رسانه...</div>
@@ -1773,7 +1768,7 @@
                 <strong style="font-size:0.98em;">ارسال پست</strong>
                 <span id="share-selected-counter" style="font-size:0.8em; color:var(--accent-neon); font-weight:700;"></span>
             </div>
-            <input type="text" id="share-search-input" class="form-control" placeholder="جستجوی نام یا آیدی..." oninput="renderShareUsersGrid()" style="margin-bottom:12px; padding:10px 14px;">
+            <input type="text" id="share-search-input" class="form-control" placeholder="جستجو در همه کاربران..." oninput="renderShareUsersGrid()" style="margin-bottom:12px; padding:10px 14px;">
             <div id="share-users-list" class="share-users-grid"></div>
         </div>
 
@@ -1847,7 +1842,7 @@
         </div>
     </div>
 
-    <!-- استودیوی ساخت استوری (با پشتیبانی از پست ری‌پست‌شده و تگ کاربر) -->
+    <!-- استودیوی ساخت استوری -->
     <div id="story-studio-modal" class="fullscreen-modal">
         <div class="glass-3d" style="padding: 18px; border-radius: 24px; max-width: 540px; margin: 0 auto;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1870,7 +1865,6 @@
                 <textarea id="story-text-input" rows="3" class="form-control" placeholder="متن استوری را بنویسید..." oninput="updateStoryPreview()"></textarea>
             </div>
 
-            <!-- جستجو و تگ کردن کاربر روی استوری -->
             <div class="input-group">
                 <label>تگ کردن کاربر (با @آیدی یا نام جستجو و انتخاب کنید - در دایرکت هم ارسال می‌شود)</label>
                 <input type="text" id="story-tag-search-input" class="form-control" placeholder="مثال: @zeuc یا نام کاربر..." oninput="searchStoryTagUsers()">
@@ -2170,7 +2164,6 @@
 
         const STORY_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
-        /* موتور صوتی افکت‌ها با Web Audio API */
         let audioCtx = null;
         function playSoundEffect(type = 'tap') {
             try {
@@ -3098,7 +3091,11 @@
 
             let mediaParts = [];
             if (data.imageUrl) {
-                mediaParts.push(`<img src="${escapeHTML(data.imageUrl)}" class="glass-media-image" alt="تصویر پست">`);
+                mediaParts.push(`
+                    <div style="width:100%; display:flex; align-items:center; justify-content:center;">
+                        <img src="${escapeHTML(data.imageUrl)}" class="glass-media-image" alt="تصویر پست">
+                    </div>
+                `);
             }
             if (data.audioUrl) {
                 mediaParts.push(`
@@ -3580,7 +3577,6 @@
             }
         }
 
-        /* لایک فوری و یک‌باره برای هر آیدی */
         async function toggleLikePost(postId, btnEl = null) {
             const post = DB.posts.find(p => p.id === postId);
             if (!post) return;
@@ -3768,7 +3764,6 @@
             switchTab('explore');
         }
 
-        /* باز شدن سریع دایرکت از هر صفحه یا پیج کاربر */
         function fastOpenDirectFromAnywhere(partnerId) {
             playSoundEffect('tap');
             activeViewedUserId = null;
@@ -3902,7 +3897,6 @@
             updateStoryPreview();
         }
 
-        /* افزودن پست به استوری */
         function addPostToStoryStudio(postId) {
             const post = DB.posts.find(p => p.id === postId);
             if (!post) return;
@@ -3979,7 +3973,7 @@
             return `
                 <div class="story-repost-card">
                     <div style="font-size:0.75em; color:var(--accent-neon); font-weight:700; margin-bottom:4px;">📌 پست از @${escapeHTML(author.id)}</div>
-                    ${sp.imageUrl ? `<img src="${escapeHTML(sp.imageUrl)}" style="width:100%; max-height:130px; object-fit:cover; border-radius:12px; margin-bottom:6px;">` : ''}
+                    ${sp.imageUrl ? `<img src="${escapeHTML(sp.imageUrl)}" style="width:100%; height:auto; max-height:150px; object-fit:contain; border-radius:12px; margin-bottom:6px;">` : ''}
                     <div style="font-size:0.86em; color:#fff; line-height:1.5;">${escapeHTML(sp.text || sp.topic || 'پست اشتراک‌گذاری‌شده')}</div>
                 </div>
             `;
@@ -4035,7 +4029,6 @@
                 createdAt: Date.now()
             });
 
-            /* ارسال استوری در دایرکت برای کاربر تگ‌شده */
             if (storyTaggedUserId && storyTaggedUserId !== currentUser.id) {
                 DB.messages.push({
                     id: "msg_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
@@ -4428,7 +4421,6 @@
             await saveDB();
         }
 
-        /* محاسبه میزان ارتباط با هر کاربر برای مرتب‌سازی لیست اشتراک‌گذاری */
         function getInteractionScoreWithUser(userId) {
             let score = 0;
             (DB.messages || []).forEach(m => {
@@ -4441,6 +4433,15 @@
                 if (p.authorId === userId && (p.comments || []).some(c => c.userId === currentUser.id)) score += 3;
             });
             return score;
+        }
+
+        function getChattedUserIds() {
+            const ids = new Set();
+            (DB.messages || []).forEach(m => {
+                if (m.from === currentUser.id && m.to && m.to !== currentUser.id) ids.add(m.to);
+                if (m.to === currentUser.id && m.from && m.from !== currentUser.id) ids.add(m.from);
+            });
+            return ids;
         }
 
         function openShareModal(postId) {
@@ -4480,310 +4481,136 @@
         }
 
         function renderShareUsersGrid() {
-            const q = document.getElementById('share-search-input').value.trim().toLowerCase().replace(/^@+/, '');
+            const rawQ = (document.getElementById('share-search-input').value || '').trim().toLowerCase();
+            const q = rawQ.replace(/^@+/, '');
             const list = document.getElementById('share-users-list');
 
-            const followingIds = currentUser.following || [];
-            const followingUsers = followingIds
-                .map(uid => DB.users.find(u => u.id === uid))
-                .filter(Boolean)
-                .filter(u => !q || u.id.toLowerCase().includes(q) || u.name.toLowerCase().includes(q))
-                .sort((a, b) => getInteractionScoreWithUser(b.id) - getInteractionScoreWithUser(a.id));
+            const followingSet = new Set(currentUser.following || []);
+            const chattedSet = getChattedUserIds();
 
-            let html = '';
-            if (!q || 'پیام‌های ذخیره شده'.includes(q) || 'saved'.includes(q) || currentUser.id.toLowerCase().includes(q)) {
-                const isSelfSelected = selectedShareRecipientIds.has(currentUser.id);
-                html += `
-                <div class="share-user-circle-item ${isSelfSelected ? 'selected' : ''}" onclick="toggleShareRecipient('${currentUser.id}')">
-                    <div class="share-avatar-ring">
-                        <div class="saved-messages-circle">${CLASSIC_ICONS.saveOutline}</div>
-                        <div class="share-check-badge">✓</div>
-                    </div>
-                    <div class="share-user-circle-name">پیام‌های ذخیره‌شده</div>
-                </div>`;
+            let items = [];
+
+            if (!q) {
+                items.push({
+                    id: currentUser.id,
+                    name: 'پیام‌های ذخیره‌شده',
+                    isSavedSelf: true,
+                    score: 999999
+                });
+
+                const defaultCandidateIds = new Set([...followingSet, ...chattedSet]);
+                defaultCandidateIds.forEach(uid => {
+                    if (uid === currentUser.id) return;
+                    const u = DB.users.find(x => x.id === uid);
+                    if (u) {
+                        items.push({
+                            ...u,
+                            isSavedSelf: false,
+                            score: getInteractionScoreWithUser(u.id) + (followingSet.has(u.id) ? 10 : 0)
+                        });
+                    }
+                });
+
+                items = [
+                    items[0],
+                    ...items.slice(1).sort((a, b) => b.score - a.score)
+                ];
+            } else {
+                // جستجو در تمامی کاربران ثبت‌شده
+                const matchedAllUsers = DB.users
+                    .filter(u => u.id.toLowerCase().includes(q) || u.name.toLowerCase().includes(q))
+                    .map(u => ({
+                        ...u,
+                        isSavedSelf: u.id === currentUser.id,
+                        score: getInteractionScoreWithUser(u.id)
+                    }))
+                    .sort((a, b) => b.score - a.score);
+
+                items = matchedAllUsers;
             }
 
-            html += followingUsers.map(u => {
+            if (!items.length) {
+                list.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-secondary); padding:20px; font-size:0.88em;">کاربری پیدا نشد.</div>';
+                return;
+            }
+
+            list.innerHTML = items.map(u => {
                 const isSelected = selectedShareRecipientIds.has(u.id);
+                const ringContent = u.isSavedSelf
+                    ? `<div class="saved-messages-circle">${CLASSIC_ICONS.saveOutline}</div>`
+                    : `<img src="${u.avatar}" alt="${escapeHTML(u.name)}">`;
+
                 return `
                 <div class="share-user-circle-item ${isSelected ? 'selected' : ''}" onclick="toggleShareRecipient('${u.id}')">
                     <div class="share-avatar-ring">
-                        <img src="${u.avatar}" alt="${escapeHTML(u.name)}">
-                        <div class="share-check-badge">✓</div>
+                        ${ringContent}
+                        <div class="share-check-badge">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
                     </div>
                     <div class="share-user-circle-name">${escapeHTML(u.name)}</div>
                 </div>`;
             }).join('');
-
-            list.innerHTML = html || '<div style="grid-column:1/-1; text-align:center; color:var(--text-secondary); padding:20px; font-size:0.86em;">کاربری در لیست دنبال‌شوندگان یافت نشد.</div>';
         }
 
         async function confirmMultiSharePost() {
             if (!postToShareId || selectedShareRecipientIds.size === 0) return;
             playSoundEffect('send');
-            const targetPostId = postToShareId;
             const recipients = Array.from(selectedShareRecipientIds);
+            const postId = postToShareId;
 
-            recipients.forEach((uid, index) => {
+            recipients.forEach((toId, idx) => {
                 DB.messages.push({
-                    id: "msg_" + Date.now() + "_" + index + "_" + Math.random().toString(36).slice(2, 6),
+                    id: "msg_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 5),
                     from: currentUser.id,
-                    to: uid,
-                    sharedPostId: targetPostId,
+                    to: toId,
+                    sharedPostId: postId,
                     text: "",
-                    read: uid === currentUser.id,
-                    time: Date.now() + index
+                    read: toId === currentUser.id,
+                    time: Date.now() + idx
                 });
             });
 
             await saveDB();
             showToast(`پست برای ${recipients.length} نفر ارسال شد`);
-            selectedShareRecipientIds.clear();
-            postToShareId = null;
-            updateShareFabVisibility();
-            document.getElementById('share-post-modal').style.display = 'none';
+            closeShareBottomSheet();
         }
 
-        function addNotification(toUserId, type, fromUserId, postId, extraText) {
+        function addNotification(toUserId, type, fromUserId, postId, snippet) {
             DB.notifications.unshift({
                 id: "notif_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
                 to: toUserId,
-                from: fromUserId,
                 type,
+                from: fromUserId,
                 postId,
-                extraText,
+                snippet,
                 read: false,
                 time: Date.now()
             });
-            updateUnreadBadges();
         }
 
         function updateUnreadBadges() {
-            if (!currentUser) return;
             const unreadMsgs = DB.messages.filter(m => m.to === currentUser.id && m.from !== currentUser.id && !m.read).length;
-            const directBadge = document.getElementById('direct-unread-badge');
-            directBadge.style.display = unreadMsgs > 0 ? 'flex' : 'none';
-            directBadge.innerText = unreadMsgs;
+            const dBadge = document.getElementById('direct-unread-badge');
+            dBadge.style.display = unreadMsgs > 0 ? 'flex' : 'none';
+            dBadge.innerText = unreadMsgs;
 
             const unreadNotifs = DB.notifications.filter(n => n.to === currentUser.id && !n.read).length;
-            const notifBadge = document.getElementById('notif-badge');
-            notifBadge.style.display = unreadNotifs > 0 ? 'inline-flex' : 'none';
-            notifBadge.innerText = unreadNotifs;
-        }
-
-        function renderNotifications() {
-            const list = document.getElementById('notifications-list');
-            const myNotifs = DB.notifications.filter(n => n.to === currentUser.id);
-            myNotifs.forEach(n => n.read = true);
-            updateUnreadBadges();
-            saveDB();
-
-            if (!myNotifs.length) {
-                list.innerHTML = '<p style="text-align:center; color:var(--text-secondary); padding:20px;">اعلانی وجود ندارد.</p>';
-                return;
-            }
-
-            list.innerHTML = myNotifs.map(n => {
-                const actor = DB.users.find(u => u.id === n.from) || { name: n.from };
-                let label = '';
-                if (n.type === 'like') label = `<strong>${actor.name}</strong> (@${n.from}) پست شما را لایک کرد: "${escapeHTML(n.extraText)}"`;
-                else if (n.type === 'comment') label = `<strong>${actor.name}</strong> (@${n.from}) کامنت گذاشت: "${escapeHTML(n.extraText)}"`;
-                else if (n.type === 'follow') label = `<strong>${actor.name}</strong> (@${n.from}) شما را دنبال کرد.`;
-                else if (n.type === 'story_tag') label = `<strong>${actor.name}</strong> (@${n.from}) شما را در استوری تگ کرد: "${escapeHTML(n.extraText)}"`;
-
-                const clickAction = n.postId ? `onclick="closeSubModal('notifications-modal'); openPostFromNotification('${n.postId}')"` : '';
-                return `<div class="glass-3d" ${clickAction} style="padding:12px 14px; border-radius:16px; margin-bottom:10px; font-size:0.9em; cursor:${n.postId ? 'pointer' : 'default'};">${label}</div>`;
-            }).join('');
-        }
-
-        function openPostFromNotification(postId) {
-            const p = DB.posts.find(x => x.id === postId);
-            if (!p) return showToast("پست یافت نشد");
-            openUserProfile(p.authorId, p.id);
-        }
-
-        function renderSavedPosts() {
-            const list = document.getElementById('saved-posts-list');
-            const savedIds = currentUser.savedPosts || [];
-            const posts = DB.posts.filter(p => savedIds.includes(p.id));
-            list.innerHTML = posts.length ? posts.map(p => createPostHTML(p)).join('') : '<p style="text-align:center; color:var(--text-secondary); padding:20px;">پست سیو شده‌ای وجود ندارد.</p>';
-            initPlyrPlayers();
-        }
-
-        let newAvatarBase64 = null;
-        function previewAvatarUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(ev) {
-                newAvatarBase64 = ev.target.result;
-                document.getElementById('edit-avatar-preview').src = newAvatarBase64;
-            };
-            reader.readAsDataURL(file);
-        }
-
-        async function saveProfileField(field) {
-            playSoundEffect('tap');
-            if (field === 'avatar') {
-                if (!newAvatarBase64) return showToast("ابتدا عکس انتخاب کنید");
-                currentUser.avatar = newAvatarBase64;
-                showToast("عکس پروفایل به‌روز شد");
-            } else if (field === 'name') {
-                const v = document.getElementById('edit-name-input').value.trim();
-                if (!v) return showToast("نام نمی‌تواند خالی باشد");
-                currentUser.name = v;
-                showToast("نام به‌روز شد");
-            } else if (field === 'id') {
-                const v = document.getElementById('edit-id-input').value.trim();
-                if (!/^[a-zA-Z0-9_]+$/.test(v)) return showToast("آیدی نامعتبر است");
-                if (v.toLowerCase() !== currentUser.id.toLowerCase() && DB.users.some(u => u.id.toLowerCase() === v.toLowerCase())) {
-                    return showToast("این آیدی تکراری است");
-                }
-                const oldId = currentUser.id;
-                currentUser.id = v;
-                if (v.toLowerCase() === 'zeuc') currentUser.badge = 'gold';
-                DB.posts.forEach(p => { if (p.authorId === oldId) p.authorId = v; });
-                DB.stories.forEach(s => { if (s.authorId === oldId) s.authorId = v; });
-                DB.messages.forEach(m => { if (m.from === oldId) m.from = v; if (m.to === oldId) m.to = v; });
-                localStorage.setItem('ZEUCGARM_CURRENT_USER', v);
-                showToast("آیدی به‌روز شد");
-            } else if (field === 'pass') {
-                const v = document.getElementById('edit-pass-input').value;
-                if (v.length < 6) return showToast("رمز عبور حداقل ۶ کاراکتر باشد");
-                currentUser.pass = v;
-                document.getElementById('edit-pass-input').value = '';
-                showToast("رمز عبور تغییر کرد");
-            } else if (field === 'bio') {
-                currentUser.bio = document.getElementById('edit-bio-input').value.trim();
-                showToast("بیوگرافی ذخیره شد");
-            } else if (field === 'locationVisibility') {
-                currentUser.showLocation = document.getElementById('edit-show-location').checked;
-                showToast("تنظیم نمایش منطقه ذخیره شد");
-            }
-
-            const idx = DB.users.findIndex(u => u.id === currentUser.id);
-            if (idx !== -1) DB.users[idx] = currentUser;
-            await saveDB();
-            updateDrawerInfo();
-            renderMyProfile();
-        }
-
-        function openAdminAuth() {
-            toggleDrawer(false);
-            document.getElementById('admin-pass-input').value = '';
-            document.getElementById('admin-auth-modal').style.display = 'flex';
-            setTimeout(() => document.getElementById('admin-pass-input').focus(), 60);
-        }
-
-        function closeAdminAuthModal() {
-            document.getElementById('admin-auth-modal').style.display = 'none';
-        }
-
-        function verifyAdminPassword() {
-            const pass = document.getElementById('admin-pass-input').value;
-            if (pass === 'zeuc1388') {
-                playSoundEffect('post');
-                closeAdminAuthModal();
-                document.getElementById('admin-panel-modal').style.display = 'block';
-                renderAdminUsersList();
-            } else {
-                showToast("رمز مدیریت اشتباه است");
-            }
-        }
-
-        async function sendGlobalAdminAnnouncement() {
-            const text = document.getElementById('admin-announce-text').value.trim();
-            const secs = parseInt(document.getElementById('admin-announce-seconds').value) || 30;
-            if (!text) return showToast("متن اعلان را بنویسید");
-            playSoundEffect('post');
-            DB.globalAnnouncement = {
-                text,
-                expiresAt: Date.now() + (secs * 1000)
-            };
-            await saveDB();
-            checkGlobalAnnouncement();
-            showToast("اعلان سراسری فعال شد");
-        }
-
-        let bannerInterval = null;
-        function checkGlobalAnnouncement() {
-            const banner = document.getElementById('global-admin-banner');
-            const ann = DB.globalAnnouncement;
-            if (!ann || Date.now() > ann.expiresAt) {
-                banner.style.display = 'none';
-                if (bannerInterval) clearInterval(bannerInterval);
-                return;
-            }
-            banner.style.display = 'block';
-            document.getElementById('banner-message-content').innerText = ann.text;
-
-            if (bannerInterval) clearInterval(bannerInterval);
-            bannerInterval = setInterval(() => {
-                const rem = Math.max(0, Math.ceil((ann.expiresAt - Date.now()) / 1000));
-                document.getElementById('banner-timer-text').innerText = rem + 's';
-                if (rem <= 0) {
-                    banner.style.display = 'none';
-                    clearInterval(bannerInterval);
-                }
-            }, 500);
-        }
-
-        function renderAdminUsersList() {
-            const q = document.getElementById('admin-user-search').value.trim().toLowerCase();
-            const box = document.getElementById('admin-users-list');
-            const users = DB.users.filter(u => u.id.toLowerCase().includes(q) || u.name.toLowerCase().includes(q));
-
-            box.innerHTML = users.map(u => `
-                <div class="glass-3d" style="padding:14px; border-radius:18px; margin-bottom:12px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                        <div>
-                            <strong>${u.name}</strong> <span style="color:var(--accent-neon);" dir="ltr">@${u.id}</span>
-                        </div>
-                        <span style="font-size:0.8em; color:#ffd700;">وضعیت: ${u.status}</span>
-                    </div>
-                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                        <select class="form-control" onchange="adminSetBadge('${u.id}', this.value)">
-                            <option value="none" ${u.badge==='none'?'selected':''}>بدون تیک</option>
-                            <option value="blue" ${u.badge==='blue'?'selected':''}>تیک آبی</option>
-                            <option value="gold" ${u.badge==='gold'?'selected':''}>تیک طلایی رعدوبرق</option>
-                        </select>
-                        <select class="form-control" onchange="adminSetStatus('${u.id}', this.value)">
-                            <option value="active" ${u.status==='active'?'selected':''}>فعال</option>
-                            <option value="restricted" ${u.status==='restricted'?'selected':''}>محدود</option>
-                            <option value="banned" ${u.status==='banned'?'selected':''}>مسدود</option>
-                        </select>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        async function adminSetBadge(userId, badgeVal) {
-            playSoundEffect('tap');
-            const u = DB.users.find(x => x.id === userId);
-            if (u) {
-                u.badge = badgeVal;
-                if (currentUser.id === userId) currentUser.badge = badgeVal;
-                await saveDB();
-                showToast("تیک کاربر اعمال شد");
-                refreshCurrentView();
-            }
-        }
-
-        async function adminSetStatus(userId, statusVal) {
-            playSoundEffect('tap');
-            const u = DB.users.find(x => x.id === userId);
-            if (u) {
-                u.status = statusVal;
-                await saveDB();
-                showToast("وضعیت کاربر تغییر کرد");
-            }
+            const nBadge = document.getElementById('notif-badge');
+            nBadge.style.display = unreadNotifs > 0 ? 'inline-flex' : 'none';
+            nBadge.innerText = unreadNotifs;
         }
 
         function openSubModal(modalId) {
             playSoundEffect('tap');
             toggleDrawer(false);
+            const modal = document.getElementById(modalId);
+            modal.style.display = 'block';
+            modal.style.animation = 'modalPopIn 0.32s var(--ease-smooth)';
+
             if (modalId === 'edit-profile-modal') {
-                newAvatarBase64 = null;
                 document.getElementById('edit-avatar-preview').src = currentUser.avatar;
                 document.getElementById('edit-name-input').value = currentUser.name;
                 document.getElementById('edit-id-input').value = currentUser.id;
@@ -4794,12 +4621,103 @@
             } else if (modalId === 'saved-posts-modal') {
                 renderSavedPosts();
             }
-            document.getElementById(modalId).style.display = 'block';
         }
 
         function closeSubModal(modalId) {
             playSoundEffect('tap');
-            document.getElementById(modalId).style.display = 'none';
+            const el = document.getElementById(modalId);
+            if (el) el.style.display = 'none';
+        }
+
+        function renderNotifications() {
+            const myNotifs = DB.notifications.filter(n => n.to === currentUser.id);
+            myNotifs.forEach(n => n.read = true);
+            updateUnreadBadges();
+            saveDB();
+
+            const list = document.getElementById('notifications-list');
+            list.innerHTML = myNotifs.length ? myNotifs.map(n => {
+                const actor = DB.users.find(u => u.id === n.from) || { name: n.from, id: n.from };
+                let label = '';
+                if (n.type === 'like') label = `<strong>${actor.name}</strong> پست شما را لایک کرد: <em>${escapeHTML(n.snippet || '')}</em>`;
+                else if (n.type === 'comment') label = `<strong>${actor.name}</strong> کامنت گذاشت: <em>${escapeHTML(n.snippet || '')}</em>`;
+                else if (n.type === 'follow') label = `<strong>${actor.name}</strong> (@${actor.id}) شما را دنبال کرد`;
+                else if (n.type === 'story_tag') label = `<strong>${actor.name}</strong> (@${actor.id}) شما را در استوری تگ کرد`;
+
+                const clickAction = n.postId
+                    ? `closeSubModal('notifications-modal'); openUserProfile('${n.to}', '${n.postId}')`
+                    : `closeSubModal('notifications-modal'); openUserProfile('${actor.id}')`;
+
+                return `<div class="glass-3d" onclick="${clickAction}" style="padding:12px; border-radius:16px; margin-bottom:10px; font-size:0.9em; cursor:pointer;">${label}</div>`;
+            }).join('') : '<p style="text-align:center; color:var(--text-secondary);">اعلانی وجود ندارد.</p>';
+        }
+
+        function renderSavedPosts() {
+            const savedIds = currentUser.savedPosts || [];
+            const posts = DB.posts.filter(p => savedIds.includes(p.id));
+            const list = document.getElementById('saved-posts-list');
+            list.innerHTML = posts.length ? posts.map(p => createPostHTML(p)).join('') : '<p style="text-align:center; color:var(--text-secondary);">پست سیو شده‌ای وجود ندارد.</p>';
+            initPlyrPlayers();
+        }
+
+        let tempAvatarData = null;
+        function previewAvatarUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                tempAvatarData = ev.target.result;
+                document.getElementById('edit-avatar-preview').src = tempAvatarData;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function saveProfileField(field) {
+            playSoundEffect('tap');
+            if (field === 'avatar') {
+                if (!tempAvatarData) return showToast("ابتدا عکس را انتخاب کنید");
+                currentUser.avatar = tempAvatarData;
+                showToast("عکس پروفایل تایید شد");
+            } else if (field === 'name') {
+                const val = document.getElementById('edit-name-input').value.trim();
+                if (!val) return showToast("نام نمی‌تواند خالی باشد");
+                currentUser.name = val;
+                showToast("نام تایید شد");
+            } else if (field === 'id') {
+                const newId = document.getElementById('edit-id-input').value.trim();
+                if (!/^[a-zA-Z0-9_]+$/.test(newId)) return showToast("آیدی نامعتبر است");
+                if (newId !== currentUser.id && DB.users.some(u => u.id.toLowerCase() === newId.toLowerCase())) {
+                    return showToast("این آیدی تکراری است");
+                }
+                const oldId = currentUser.id;
+                currentUser.id = newId;
+                localStorage.setItem('ZEUCGARM_CURRENT_USER', newId);
+                DB.posts.forEach(p => { if (p.authorId === oldId) p.authorId = newId; });
+                DB.stories.forEach(s => { if (s.authorId === oldId) s.authorId = newId; });
+                DB.messages.forEach(m => {
+                    if (m.from === oldId) m.from = newId;
+                    if (m.to === oldId) m.to = newId;
+                });
+                showToast("آیدی تایید شد");
+            } else if (field === 'pass') {
+                const val = document.getElementById('edit-pass-input').value;
+                if (val.length < 6) return showToast("رمز عبور حداقل ۶ کاراکتر باشد");
+                currentUser.pass = val;
+                document.getElementById('edit-pass-input').value = '';
+                showToast("رمز عبور تایید شد");
+            } else if (field === 'bio') {
+                currentUser.bio = document.getElementById('edit-bio-input').value.trim();
+                showToast("بیوگرافی تایید شد");
+            } else if (field === 'locationVisibility') {
+                currentUser.showLocation = document.getElementById('edit-show-location').checked;
+                showToast(currentUser.showLocation ? "نمایش منطقه فعال شد" : "نمایش منطقه مخفی شد");
+            }
+
+            const idx = DB.users.findIndex(u => u.id === currentUser.id);
+            if (idx !== -1) DB.users[idx] = currentUser;
+            await saveDB();
+            updateDrawerInfo();
+            renderMyProfile();
         }
 
         function logoutUser() {
@@ -4810,18 +4728,133 @@
         }
 
         async function permanentlyDeleteAccount() {
+            playSoundEffect('tap');
             const pass = document.getElementById('delete-account-pass').value;
             if (pass !== currentUser.pass) return showToast("رمز عبور اشتباه است");
-            playSoundEffect('tap');
             stopActiveMedia();
-            const uid = currentUser.id;
-            DB.users = DB.users.filter(u => u.id !== uid);
-            DB.posts = DB.posts.filter(p => p.authorId !== uid);
-            DB.stories = DB.stories.filter(s => s.authorId !== uid);
-            DB.messages = DB.messages.filter(m => m.from !== uid && m.to !== uid);
+            DB.users = DB.users.filter(u => u.id !== currentUser.id);
+            DB.posts = DB.posts.filter(p => p.authorId !== currentUser.id);
+            DB.stories = DB.stories.filter(s => s.authorId !== currentUser.id);
+            DB.messages = DB.messages.filter(m => m.from !== currentUser.id && m.to !== currentUser.id);
             await saveDB();
             localStorage.removeItem('ZEUCGARM_CURRENT_USER');
-            location.reload();
+            showToast("حساب شما به صورت دائمی حذف شد");
+            setTimeout(() => location.reload(), 700);
+        }
+
+        function openAdminAuth() {
+            playSoundEffect('tap');
+            toggleDrawer(false);
+            document.getElementById('admin-pass-input').value = '';
+            document.getElementById('admin-auth-modal').style.display = 'flex';
+            setTimeout(() => document.getElementById('admin-pass-input').focus(), 60);
+        }
+
+        function closeAdminAuthModal() {
+            playSoundEffect('tap');
+            document.getElementById('admin-auth-modal').style.display = 'none';
+        }
+
+        function verifyAdminPassword() {
+            const pass = document.getElementById('admin-pass-input').value;
+            if (pass === 'zeuc825') {
+                playSoundEffect('post');
+                closeAdminAuthModal();
+                const panel = document.getElementById('admin-panel-modal');
+                panel.style.display = 'block';
+                panel.style.animation = 'modalPopIn 0.32s var(--ease-smooth)';
+                renderAdminUsersList();
+            } else {
+                playSoundEffect('tap');
+                showToast("رمز مدیریت اشتباه است");
+            }
+        }
+
+        async function sendGlobalAdminAnnouncement() {
+            const text = document.getElementById('admin-announce-text').value.trim();
+            const seconds = parseInt(document.getElementById('admin-announce-seconds').value, 10) || 30;
+            if (!text) return showToast("متن اعلان را وارد کنید");
+
+            playSoundEffect('post');
+            DB.globalAnnouncement = {
+                text,
+                expiresAt: Date.now() + (seconds * 1000)
+            };
+            await saveDB();
+            document.getElementById('admin-announce-text').value = '';
+            showToast("اعلان سراسری ارسال شد");
+            checkGlobalAnnouncement();
+        }
+
+        let bannerTimerInterval = null;
+        function checkGlobalAnnouncement() {
+            const banner = document.getElementById('global-admin-banner');
+            const ann = DB.globalAnnouncement;
+            if (!ann || Date.now() > ann.expiresAt) {
+                banner.style.display = 'none';
+                if (bannerTimerInterval) clearInterval(bannerTimerInterval);
+                return;
+            }
+
+            banner.style.display = 'block';
+            document.getElementById('banner-message-content').innerText = ann.text;
+
+            if (bannerTimerInterval) clearInterval(bannerTimerInterval);
+            const tick = () => {
+                const rem = Math.max(0, Math.ceil((ann.expiresAt - Date.now()) / 1000));
+                document.getElementById('banner-timer-text').innerText = rem + 's';
+                if (rem <= 0) {
+                    banner.style.display = 'none';
+                    clearInterval(bannerTimerInterval);
+                }
+            };
+            tick();
+            bannerTimerInterval = setInterval(tick, 1000);
+        }
+
+        function renderAdminUsersList() {
+            const q = (document.getElementById('admin-user-search')?.value || '').trim().toLowerCase();
+            const container = document.getElementById('admin-users-list');
+            const users = DB.users.filter(u => u.id.toLowerCase().includes(q) || u.name.toLowerCase().includes(q));
+
+            container.innerHTML = users.map(u => `
+                <div class="glass-3d" style="padding:12px; border-radius:16px; margin-bottom:10px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                        <div>
+                            <strong>${u.name}</strong> <span style="color:var(--accent-neon);" dir="ltr">@${u.id}</span>
+                        </div>
+                        <span style="font-size:0.75em; padding:2px 8px; border-radius:8px; background:rgba(255,255,255,0.1);">${u.status}</span>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                        <button class="btn-3d btn-cancel-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetBadge('${u.id}', 'blue')">تیک آبی</button>
+                        <button class="btn-3d btn-gold-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetBadge('${u.id}', 'gold')">تیک طلایی</button>
+                        <button class="btn-3d btn-cancel-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetBadge('${u.id}', 'none')">حذف تیک</button>
+                        <button class="btn-3d btn-cancel-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetStatus('${u.id}', 'restricted')">محدود کردن</button>
+                        <button class="btn-3d btn-danger-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetStatus('${u.id}', 'banned')">مسدود کردن</button>
+                        <button class="btn-3d btn-confirm-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetStatus('${u.id}', 'active')">رفع محدودیت</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        async function adminSetBadge(userId, badge) {
+            playSoundEffect('tap');
+            const u = DB.users.find(x => x.id === userId);
+            if (!u) return;
+            u.badge = badge;
+            await saveDB();
+            showToast("وضعیت تیک به‌روزرسانی شد");
+            renderAdminUsersList();
+        }
+
+        async function adminSetStatus(userId, status) {
+            playSoundEffect('tap');
+            const u = DB.users.find(x => x.id === userId);
+            if (!u) return;
+            u.status = status;
+            await saveDB();
+            showToast("وضعیت حساب تغییر کرد");
+            renderAdminUsersList();
         }
 
         function refreshCurrentView() {
@@ -4829,23 +4862,25 @@
                 openUserProfile(activeViewedUserId);
                 return;
             }
-            if (document.getElementById('view-home').classList.contains('active')) {
+            const activeTab = document.querySelector('.tab-view.active');
+            if (!activeTab) return;
+            if (activeTab.id === 'view-home') {
                 renderStoriesBar();
                 renderHomeFeed();
-            } else if (document.getElementById('view-explore').classList.contains('active')) {
+            } else if (activeTab.id === 'view-explore') {
                 renderExplore();
-            } else if (document.getElementById('view-profile').classList.contains('active')) {
+            } else if (activeTab.id === 'view-profile') {
                 renderMyProfile();
-            } else if (document.getElementById('saved-posts-modal').style.display === 'block') {
-                renderSavedPosts();
             }
         }
 
         function escapeHTML(str) {
             if (!str) return '';
-            return String(str).replace(/[&<>'"]/g, tag => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
-            }[tag]));
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
     </script>
 </body>
