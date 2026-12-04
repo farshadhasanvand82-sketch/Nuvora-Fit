@@ -21,10 +21,10 @@
         :root {
             --bg-primary: #050507;
             --bg-secondary: #101016;
-            --glass-bg: rgba(24, 24, 34, 0.66);
+            --glass-bg: rgba(24, 24, 34, 0.72);
             --glass-input-bg: rgba(255, 255, 255, 0.06);
             --glass-border: rgba(255, 255, 255, 0.16);
-            --glass-highlight: rgba(255, 255, 255, 0.18);
+            --glass-highlight: rgba(255, 255, 255, 0.22);
             --text-primary: #ffffff;
             --text-secondary: #a4a4b8;
             --accent-neon: #00f2fe;
@@ -41,10 +41,10 @@
         body.light-theme {
             --bg-primary: #eef2f7;
             --bg-secondary: #ffffff;
-            --glass-bg: rgba(255, 255, 255, 0.74);
-            --glass-input-bg: rgba(255, 255, 255, 0.58);
+            --glass-bg: rgba(255, 255, 255, 0.8);
+            --glass-input-bg: rgba(255, 255, 255, 0.62);
             --glass-border: rgba(15, 23, 42, 0.12);
-            --glass-highlight: rgba(255, 255, 255, 0.92);
+            --glass-highlight: rgba(255, 255, 255, 0.95);
             --text-primary: #111318;
             --text-secondary: #565b6c;
             --accent-neon: #007aff;
@@ -54,7 +54,7 @@
         body.extra-theme-classic {
             --bg-primary: #14081c;
             --bg-secondary: #220d2e;
-            --glass-bg: rgba(45, 16, 62, 0.68);
+            --glass-bg: rgba(45, 16, 62, 0.74);
             --glass-border: rgba(255, 215, 0, 0.42);
             --glass-highlight: rgba(255, 236, 153, 0.35);
             --accent-neon: #ffd700;
@@ -74,7 +74,7 @@
         body.extra-theme-modern {
             --bg-primary: #080c12;
             --bg-secondary: #111824;
-            --glass-bg: rgba(17, 24, 39, 0.58);
+            --glass-bg: rgba(17, 24, 39, 0.66);
             --glass-border: rgba(56, 189, 248, 0.24);
             --glass-highlight: rgba(255, 255, 255, 0.14);
             --accent-neon: #38bdf8;
@@ -91,7 +91,7 @@
         body.extra-theme-gtavi {
             --bg-primary: #0b0618;
             --bg-secondary: #19092b;
-            --glass-bg: rgba(28, 10, 48, 0.72);
+            --glass-bg: rgba(28, 10, 48, 0.78);
             --glass-border: rgba(255, 62, 165, 0.45);
             --glass-highlight: rgba(0, 242, 254, 0.28);
             --accent-neon: #ff3ea5;
@@ -112,11 +112,6 @@
             font-style: italic;
             letter-spacing: 1px;
         }
-        body.extra-theme-gtavi .glass-3d,
-        body.extra-theme-gtavi .glass-select-box {
-            border-radius: 10px 26px 10px 26px;
-            border-color: rgba(255, 62, 165, 0.45);
-        }
 
         * {
             box-sizing: border-box;
@@ -126,19 +121,23 @@
             -webkit-tap-highlight-color: transparent;
         }
 
+        html, body {
+            overscroll-behavior-y: none;
+        }
+
         body {
             background-color: var(--bg-primary);
             color: var(--text-primary);
             font-size: var(--base-font-size);
             overflow-x: hidden;
             min-height: 100vh;
-            padding-top: 62px;
-            padding-bottom: 84px;
+            padding-top: 64px;
+            padding-bottom: 96px;
             transition: background-color 0.38s var(--ease-smooth), color 0.38s var(--ease-smooth), padding-top 0.25s var(--ease-smooth);
         }
 
         body.has-floating-player {
-            padding-top: 122px;
+            padding-top: 124px;
         }
 
         .db-status-pill {
@@ -176,30 +175,21 @@
             to { opacity: 1; transform: scale(1.15); }
         }
 
-        .section-top-header {
-            margin: 12px 14px 6px;
-            padding: 10px 14px;
-            border-radius: 18px;
+        .refresh-only-row {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-        }
-
-        .section-top-title {
-            font-weight: 800;
-            font-size: 0.98em;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            justify-content: flex-end;
+            padding: 8px 16px 4px;
         }
 
         .refresh-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 12px;
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
             border: 1px solid var(--glass-border);
-            background: var(--glass-input-bg);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 1px var(--glass-highlight);
             color: var(--accent-neon);
             display: inline-flex;
             align-items: center;
@@ -223,10 +213,10 @@
 
         #now-playing-bar {
             position: fixed;
-            top: 64px;
+            top: 66px;
             left: 12px;
             right: 12px;
-            z-index: 190;
+            z-index: 250;
             display: none;
             align-items: center;
             justify-content: space-between;
@@ -299,7 +289,6 @@
             -webkit-backdrop-filter: blur(22px);
             border: 1px solid var(--glass-border);
             box-shadow: var(--shadow-3d);
-            transform-style: preserve-3d;
             transition: transform 0.25s var(--ease-smooth), box-shadow 0.25s var(--ease-smooth), background-color 0.35s var(--ease-smooth), border-radius 0.35s var(--ease-smooth);
         }
 
@@ -437,7 +426,7 @@
         #auth-screen {
             display: none;
             min-height: 100vh;
-            margin-top: -62px;
+            margin-top: -64px;
             padding: 25px 20px;
             align-items: center;
             justify-content: center;
@@ -502,18 +491,21 @@
             box-shadow: 0 8px 20px rgba(255, 59, 92, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.4);
         }
 
+        /* تولبار بالا کاملا ثابت */
         .top-navbar {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            z-index: 200;
-            height: 60px;
+            z-index: 400;
+            height: 62px;
             padding: 0 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             border-bottom: 1px solid var(--glass-border);
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
         }
 
         .top-brand-group {
@@ -605,19 +597,36 @@
             transform: translateX(-4px);
         }
 
+        /* تولبار پایین بزرگ‌تر و سه‌بعدی با ثبات مطلق در بالا و پایین اسکرول */
         .bottom-navbar {
             position: fixed;
             bottom: 0;
             left: 0;
             right: 0;
-            height: 64px;
-            z-index: 200;
+            height: 76px;
+            z-index: 400;
             display: grid;
             grid-template-columns: repeat(5, 1fr);
             align-items: center;
-            border-top: 1px solid var(--glass-border);
-            padding: 0 6px;
-            gap: 4px;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            background: linear-gradient(180deg, rgba(32, 34, 48, 0.88) 0%, rgba(14, 15, 24, 0.96) 100%);
+            backdrop-filter: blur(26px);
+            -webkit-backdrop-filter: blur(26px);
+            box-shadow:
+                0 -12px 34px rgba(0, 0, 0, 0.65),
+                0 -2px 14px rgba(0, 242, 254, 0.14),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.26);
+            padding: 6px 10px 10px;
+            gap: 8px;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+        }
+
+        body.light-theme .bottom-navbar {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(235, 241, 248, 0.96) 100%);
+            box-shadow:
+                0 -10px 28px rgba(15, 23, 42, 0.16),
+                inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
         }
 
         .nav-tab {
@@ -628,46 +637,57 @@
             cursor: pointer;
             position: relative;
             width: 100%;
-            height: 48px;
-            border-radius: 14px;
+            height: 56px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.22));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow:
+                0 6px 14px rgba(0, 0, 0, 0.35),
+                inset 0 1px 1px rgba(255, 255, 255, 0.14);
             transition: color 0.18s var(--ease-smooth), background 0.18s var(--ease-smooth), box-shadow 0.18s var(--ease-smooth), transform 0.18s var(--ease-smooth);
         }
 
         .nav-tab svg {
-            width: 22px;
-            height: 22px;
+            width: 26px;
+            height: 26px;
             flex-shrink: 0;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
         }
 
         .nav-tab:active,
         .nav-tab.neon-tap {
             color: var(--accent-neon);
-            background: rgba(0, 242, 254, 0.16);
-            box-shadow: 0 0 14px rgba(0, 242, 254, 0.45), inset 0 0 8px rgba(0, 242, 254, 0.25);
-            transform: scale(0.95);
+            background: linear-gradient(145deg, rgba(0, 242, 254, 0.24), rgba(0, 122, 255, 0.18));
+            box-shadow: 0 0 18px rgba(0, 242, 254, 0.5), inset 0 0 10px rgba(0, 242, 254, 0.3);
+            transform: translateY(2px) scale(0.95);
         }
 
         .nav-tab.active {
             color: var(--accent-neon);
-            background: rgba(0, 242, 254, 0.14);
-            box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+            background: linear-gradient(145deg, rgba(0, 242, 254, 0.2), rgba(0, 122, 255, 0.14));
+            border-color: rgba(0, 242, 254, 0.45);
+            box-shadow:
+                0 8px 18px rgba(0, 242, 254, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.32);
+            transform: translateY(-2px);
         }
 
         .badge-count {
             position: absolute;
-            top: 4px;
+            top: 5px;
             right: 10px;
             background: var(--danger);
             color: #fff;
-            font-size: 10px;
+            font-size: 10.5px;
             font-weight: 800;
-            min-width: 17px;
-            height: 17px;
+            min-width: 18px;
+            height: 18px;
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 0 4px;
+            box-shadow: 0 3px 8px rgba(255, 59, 92, 0.5);
         }
 
         .post-card {
@@ -1294,7 +1314,7 @@
 
         #toast-msg {
             position: fixed;
-            top: 72px;
+            top: 74px;
             left: 50%;
             transform: translateX(-50%);
             background: rgba(15, 15, 22, 0.94);
@@ -1498,11 +1518,8 @@
 
         <!-- تب خانه -->
         <main id="view-home" class="tab-view active">
-            <div class="section-top-header glass-3d">
-                <div class="section-top-title">
-                    <span>🏠 خانه و استوری‌ها (۲۴ ساعته)</span>
-                </div>
-                <button class="refresh-btn" id="refresh-btn-home" onclick="manualRefreshSection('home', this)" title="رفرش خانه">
+            <div class="refresh-only-row">
+                <button class="refresh-btn" id="refresh-btn-home" onclick="manualRefreshSection('home', this)" title="رفرش">
                     <span class="refresh-svg-slot"></span>
                 </button>
             </div>
@@ -1512,11 +1529,8 @@
 
         <!-- تب اکسپلور -->
         <main id="view-explore" class="tab-view">
-            <div class="section-top-header glass-3d">
-                <div class="section-top-title">
-                    <span>🔎 اکسپلور و کاربران</span>
-                </div>
-                <button class="refresh-btn" id="refresh-btn-explore" onclick="manualRefreshSection('explore', this)" title="رفرش اکسپلور">
+            <div class="refresh-only-row">
+                <button class="refresh-btn" id="refresh-btn-explore" onclick="manualRefreshSection('explore', this)" title="رفرش">
                     <span class="refresh-svg-slot"></span>
                 </button>
             </div>
@@ -1530,12 +1544,8 @@
         <!-- تب دایرکت -->
         <main id="view-direct" class="tab-view">
             <div id="direct-list-view">
-                <div class="section-top-header glass-3d">
-                    <div class="section-top-title">
-                        <span id="direct-header-icon"></span>
-                        <span>دایرکت</span>
-                    </div>
-                    <button class="refresh-btn" id="refresh-btn-direct" onclick="manualRefreshSection('direct', this)" title="رفرش دایرکت">
+                <div class="refresh-only-row">
+                    <button class="refresh-btn" id="refresh-btn-direct" onclick="manualRefreshSection('direct', this)" title="رفرش">
                         <span class="refresh-svg-slot"></span>
                     </button>
                 </div>
@@ -1546,7 +1556,7 @@
                 </div>
             </div>
 
-            <div id="direct-chat-room" style="display:none; flex-direction:column; height: calc(100vh - 144px);">
+            <div id="direct-chat-room" style="display:none; flex-direction:column; height: calc(100vh - 154px);">
                 <div class="glass-3d" style="padding: 10px 16px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
                     <div style="display:flex; align-items:center; gap:10px; cursor:pointer; min-width:0; flex:1;" onclick="if(activeChatPartnerId && activeChatPartnerId !== currentUser.id) openUserProfile(activeChatPartnerId)">
                         <button onclick="event.stopPropagation(); closeChatRoom()" style="background:none; border:none; color:var(--text-primary); font-size:1.25rem; cursor:pointer;">➔</button>
@@ -1647,16 +1657,13 @@
 
         <!-- تب پروفایل -->
         <main id="view-profile" class="tab-view">
-            <div class="section-top-header glass-3d">
-                <div class="section-top-title">
-                    <span>👤 پروفایل من</span>
-                </div>
-                <button class="refresh-btn" id="refresh-btn-profile" onclick="manualRefreshSection('profile', this)" title="رفرش پروفایل">
+            <div class="refresh-only-row">
+                <button class="refresh-btn" id="refresh-btn-profile" onclick="manualRefreshSection('profile', this)" title="رفرش">
                     <span class="refresh-svg-slot"></span>
                 </button>
             </div>
 
-            <div class="glass-3d" style="margin: 10px 14px 14px; padding: 20px; border-radius: 26px; text-align: center;">
+            <div class="glass-3d" style="margin: 8px 14px 14px; padding: 20px; border-radius: 26px; text-align: center;">
                 <div style="position: relative; display: inline-block;">
                     <div class="story-ring" onclick="handleProfileAvatarClick()">
                         <img id="my-profile-avatar" class="avatar" style="width: 86px; height: 86px; border:none;" src="">
@@ -1705,45 +1712,45 @@
             <div class="profile-page-topbar glass-3d">
                 <button class="btn-3d btn-cancel-3d" style="width:auto; padding:6px 14px;" onclick="closeUserProfileView()">➔ بازگشت</button>
                 <strong id="user-profile-topbar-handle" style="color:var(--accent-neon); font-size:0.9em;" dir="ltr"></strong>
-                <button class="refresh-btn" onclick="openUserProfile(activeViewedUserId)" title="رفرش پیج">
+                <button class="refresh-btn" onclick="openUserProfile(activeViewedUserId)" title="رفرش">
                     <span class="refresh-svg-slot"></span>
                 </button>
             </div>
             <div id="other-user-profile-content"></div>
         </main>
 
-        <!-- تولبار پایین استاندارد و نئونی -->
-        <nav class="bottom-navbar glass-3d">
+        <!-- تولبار پایین بزرگ‌تر، سه‌بعدی و ثابت -->
+        <nav class="bottom-navbar">
             <div class="nav-tab" id="nav-direct" onclick="handleBottomNavClick('direct')" title="دایرکت">
                 <span id="direct-unread-badge" class="badge-count" style="display:none;">0</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                 </svg>
             </div>
 
             <div class="nav-tab" id="nav-explore" onclick="handleBottomNavClick('explore')" title="اکسپلور">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
             </div>
 
             <div class="nav-tab active" id="nav-home" onclick="handleBottomNavClick('home')" title="خانه">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                     <polyline points="9 22 9 12 15 12 15 22"></polyline>
                 </svg>
             </div>
 
             <div class="nav-tab" id="nav-settings" onclick="handleBottomNavClick('settings')" title="تنظیمات">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="3"></circle>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l-.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                 </svg>
             </div>
 
             <div class="nav-tab" id="nav-profile" onclick="handleBottomNavClick('profile')" title="پروفایل">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                 </svg>
@@ -2269,7 +2276,7 @@
         ];
 
         const CLASSIC_ICONS = {
-            refresh: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>`,
+            refresh: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>`,
             heartOutline: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`,
             heartFilled: `<svg width="21" height="21" viewBox="0 0 24 24" fill="#ff3b5c" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>`,
             comment: `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>`,
@@ -2507,7 +2514,6 @@
             document.getElementById('drawer-icon-admin').innerHTML = CLASSIC_ICONS.shield;
             document.getElementById('drawer-icon-logout').innerHTML = CLASSIC_ICONS.logout;
             document.getElementById('theme-icon-svg').innerHTML = CLASSIC_ICONS.sun;
-            document.getElementById('direct-header-icon').innerHTML = CLASSIC_ICONS.directIcon;
             document.getElementById('settings-header-icon').innerHTML = CLASSIC_ICONS.settingsIcon;
             document.getElementById('send-msg-icon').innerHTML = CLASSIC_ICONS.sendArrow;
             document.getElementById('add-story-svg').innerHTML = CLASSIC_ICONS.plusStory;
@@ -2681,7 +2687,7 @@
                 } else if (sectionName === 'profile') {
                     renderMyProfile();
                 }
-                showToast("صفحه به‌روزرسانی شد");
+                showToast("به‌روزرسانی انجام شد");
             } catch (e) {
                 refreshCurrentView();
                 showToast("به‌روزرسانی انجام شد");
@@ -3173,9 +3179,6 @@
         async function quickToggleFollow(targetId) {
             playSoundEffect('tap');
             await toggleFollowUser(targetId, true);
-            if (document.getElementById('view-explore').classList.contains('active')) {
-                renderExplore();
-            }
             if (document.getElementById('view-direct').classList.contains('active')) {
                 if (document.getElementById('direct-search-user').value.trim()) {
                     searchDirectUsers();
@@ -3668,20 +3671,22 @@
             }, 130);
         }
 
+        /* در اکسپلور: کاربران فقط پس از تایپ در سرچ نمایش داده می‌شوند و بدون دکمه فالو */
         function renderExplore() {
             const rawQuery = document.getElementById('explore-search-input').value.trim().toLowerCase();
             const query = rawQuery.replace(/^@+/, '');
             const usersBox = document.getElementById('explore-users-results');
             const postsBox = document.getElementById('explore-feed-container');
 
-            const allRegisteredUsers = DB.users.filter(u => u.id !== currentUser.id);
-            const userCandidates = query
-                ? allRegisteredUsers.filter(u => u.id.toLowerCase().includes(query) || u.name.toLowerCase().includes(query))
-                : allRegisteredUsers;
+            if (!query) {
+                usersBox.innerHTML = '';
+            } else {
+                const userCandidates = DB.users.filter(u =>
+                    u.id !== currentUser.id &&
+                    (u.id.toLowerCase().includes(query) || u.name.toLowerCase().includes(query))
+                );
 
-            usersBox.innerHTML = userCandidates.length ? `
-                <div style="font-size:0.82em; color:var(--text-secondary); margin: 8px 0 6px;">${query ? 'کاربران یافت‌شده:' : `تمامی کاربران ثبت‌شده (${userCandidates.length}):`}</div>
-                ${userCandidates.map(u => `
+                usersBox.innerHTML = userCandidates.length ? userCandidates.map(u => `
                     <div class="user-search-card glass-3d">
                         <div style="display:flex; align-items:center; gap:10px; cursor:pointer; min-width:0; flex:1;" onclick="playSoundEffect('tap'); openUserProfile('${u.id}')">
                             <img src="${u.avatar}" class="avatar" style="width:40px; height:40px;">
@@ -3690,13 +3695,10 @@
                                 <div style="font-size:0.8em; color:var(--accent-neon);" dir="ltr">@${u.id}</div>
                             </div>
                         </div>
-                        <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
-                            ${getFollowButtonHTML(u.id)}
-                            <button class="np-btn" onclick="fastOpenDirectFromAnywhere('${u.id}')" title="چت">${CLASSIC_ICONS.directIcon}</button>
-                        </div>
+                        <button class="np-btn" onclick="fastOpenDirectFromAnywhere('${u.id}')" title="چت">${CLASSIC_ICONS.directIcon}</button>
                     </div>
-                `).join('')}
-            ` : (query ? '<div style="text-align:center; color:var(--text-secondary); padding:10px; font-size:0.85em;">کاربری پیدا نشد.</div>' : '<div style="text-align:center; color:var(--text-secondary); padding:10px; font-size:0.85em;">هنوز کاربر دیگری ثبت نام نکرده است.</div>');
+                `).join('') : '<div style="text-align:center; color:var(--text-secondary); padding:10px; font-size:0.85em;">کاربری پیدا نشد.</div>';
+            }
 
             if (query) {
                 const matchedPosts = DB.posts.filter(p => (p.text || '').toLowerCase().includes(query) || (p.topic && p.topic.toLowerCase().includes(query)) || p.authorId.toLowerCase().includes(query));
@@ -4095,7 +4097,7 @@
             uniqueAuthors.filter(uid => uid !== currentUser.id).forEach(uid => {
                 const u = DB.users.find(x => x.id === uid);
                 if (!u) return;
-                const userStories = DB.stories.filter(s => s.authorId === uid).sort((a, b) => a.createdAt - a.createdAt);
+                const userStories = DB.stories.filter(s => s.authorId === uid).sort((a, b) => a.createdAt - b.createdAt);
                 const latestStory = userStories[0];
                 const firstStory = DB.stories.find(s => s.authorId === uid);
                 html += `
@@ -4425,169 +4427,122 @@
             let score = 0;
             (DB.messages || []).forEach(m => {
                 if ((m.from === currentUser.id && m.to === userId) || (m.from === userId && m.to === currentUser.id)) {
-                    score += 5;
+                    score += 3;
                 }
             });
             (DB.posts || []).forEach(p => {
                 if (p.authorId === userId && (p.likes || []).includes(currentUser.id)) score += 2;
-                if (p.authorId === userId && (p.comments || []).some(c => c.userId === currentUser.id)) score += 3;
+                if (p.authorId === currentUser.id && (p.likes || []).includes(userId)) score += 2;
+                if ((p.comments || []).some(c => c.userId === userId)) score += 2;
             });
+            if ((currentUser.following || []).includes(userId)) score += 1;
             return score;
-        }
-
-        function getChattedUserIds() {
-            const ids = new Set();
-            (DB.messages || []).forEach(m => {
-                if (m.from === currentUser.id && m.to && m.to !== currentUser.id) ids.add(m.to);
-                if (m.to === currentUser.id && m.from && m.from !== currentUser.id) ids.add(m.from);
-            });
-            return ids;
         }
 
         function openShareModal(postId) {
             postToShareId = postId;
             selectedShareRecipientIds.clear();
             document.getElementById('share-search-input').value = '';
-            updateShareFabVisibility();
-            renderShareUsersGrid();
             document.getElementById('share-post-modal').style.display = 'flex';
+            renderShareUsersGrid();
+            updateShareFabUI();
         }
 
         function closeShareBottomSheet(e) {
             if (e && e.target !== e.currentTarget) return;
+            playSoundEffect('tap');
             selectedShareRecipientIds.clear();
-            postToShareId = null;
-            updateShareFabVisibility();
             document.getElementById('share-post-modal').style.display = 'none';
+            updateShareFabUI();
         }
 
-        function toggleShareRecipient(userId) {
+        function toggleShareUserSelection(userId) {
             playSoundEffect('tap');
             if (selectedShareRecipientIds.has(userId)) {
                 selectedShareRecipientIds.delete(userId);
             } else {
                 selectedShareRecipientIds.add(userId);
             }
-            updateShareFabVisibility();
             renderShareUsersGrid();
+            updateShareFabUI();
         }
 
-        function updateShareFabVisibility() {
+        function updateShareFabUI() {
             const fab = document.getElementById('share-fab-send-btn');
             const counter = document.getElementById('share-selected-counter');
             const count = selectedShareRecipientIds.size;
             fab.style.display = count > 0 ? 'flex' : 'none';
-            counter.innerText = count > 0 ? `${count} نفر انتخاب شده` : '';
+            counter.innerText = count > 0 ? `${count} نفر انتخاب شده` : 'انتخاب مخاطب';
         }
 
         function renderShareUsersGrid() {
-            const rawQ = (document.getElementById('share-search-input').value || '').trim().toLowerCase();
-            const q = rawQ.replace(/^@+/, '');
+            const q = (document.getElementById('share-search-input')?.value || '').trim().toLowerCase().replace(/^@+/, '');
             const list = document.getElementById('share-users-list');
 
-            const followingSet = new Set(currentUser.following || []);
-            const chattedSet = getChattedUserIds();
+            const candidates = DB.users
+                .filter(u => u.id !== currentUser.id)
+                .filter(u => !q || u.id.toLowerCase().includes(q) || u.name.toLowerCase().includes(q))
+                .sort((a, b) => getInteractionScoreWithUser(b.id) - getInteractionScoreWithUser(a.id));
 
-            let items = [];
-
-            if (!q) {
-                items.push({
-                    id: currentUser.id,
-                    name: 'پیام‌های ذخیره‌شده',
-                    isSavedSelf: true,
-                    score: 999999
-                });
-
-                const defaultCandidateIds = new Set([...followingSet, ...chattedSet]);
-                defaultCandidateIds.forEach(uid => {
-                    if (uid === currentUser.id) return;
-                    const u = DB.users.find(x => x.id === uid);
-                    if (u) {
-                        items.push({
-                            ...u,
-                            isSavedSelf: false,
-                            score: getInteractionScoreWithUser(u.id) + (followingSet.has(u.id) ? 10 : 0)
-                        });
-                    }
-                });
-
-                items = [
-                    items[0],
-                    ...items.slice(1).sort((a, b) => b.score - a.score)
-                ];
-            } else {
-                // جستجو در تمامی کاربران ثبت‌شده
-                const matchedAllUsers = DB.users
-                    .filter(u => u.id.toLowerCase().includes(q) || u.name.toLowerCase().includes(q))
-                    .map(u => ({
-                        ...u,
-                        isSavedSelf: u.id === currentUser.id,
-                        score: getInteractionScoreWithUser(u.id)
-                    }))
-                    .sort((a, b) => b.score - a.score);
-
-                items = matchedAllUsers;
-            }
-
-            if (!items.length) {
-                list.innerHTML = '<div style="grid-column:1/-1; text-align:center; color:var(--text-secondary); padding:20px; font-size:0.88em;">کاربری پیدا نشد.</div>';
-                return;
-            }
-
-            list.innerHTML = items.map(u => {
-                const isSelected = selectedShareRecipientIds.has(u.id);
-                const ringContent = u.isSavedSelf
-                    ? `<div class="saved-messages-circle">${CLASSIC_ICONS.saveOutline}</div>`
-                    : `<img src="${u.avatar}" alt="${escapeHTML(u.name)}">`;
-
-                return `
-                <div class="share-user-circle-item ${isSelected ? 'selected' : ''}" onclick="toggleShareRecipient('${u.id}')">
+            let html = '';
+            if (!q || 'saved'.includes(q) || 'ذخیره'.includes(q)) {
+                const isSelfSelected = selectedShareRecipientIds.has(currentUser.id);
+                html += `
+                <div class="share-user-circle-item ${isSelfSelected ? 'selected' : ''}" onclick="toggleShareUserSelection('${currentUser.id}')">
                     <div class="share-avatar-ring">
-                        ${ringContent}
-                        <div class="share-check-badge">
-                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                <polyline points="20 6 9 17 4 12"></polyline>
-                            </svg>
-                        </div>
+                        <div class="saved-messages-circle">${CLASSIC_ICONS.saveOutline}</div>
+                        <div class="share-check-badge">✓</div>
+                    </div>
+                    <div class="share-user-circle-name">ذخیره‌شده</div>
+                </div>`;
+            }
+
+            html += candidates.map(u => {
+                const isSelected = selectedShareRecipientIds.has(u.id);
+                return `
+                <div class="share-user-circle-item ${isSelected ? 'selected' : ''}" onclick="toggleShareUserSelection('${u.id}')">
+                    <div class="share-avatar-ring">
+                        <img src="${u.avatar}" alt="">
+                        <div class="share-check-badge">✓</div>
                     </div>
                     <div class="share-user-circle-name">${escapeHTML(u.name)}</div>
                 </div>`;
             }).join('');
+
+            list.innerHTML = html || '<p style="grid-column:1/-1; text-align:center; color:var(--text-secondary); padding:20px;">کاربری یافت نشد.</p>';
         }
 
         async function confirmMultiSharePost() {
             if (!postToShareId || selectedShareRecipientIds.size === 0) return;
             playSoundEffect('send');
             const recipients = Array.from(selectedShareRecipientIds);
-            const postId = postToShareId;
+            const now = Date.now();
 
-            recipients.forEach((toId, idx) => {
+            recipients.forEach((toId, index) => {
                 DB.messages.push({
-                    id: "msg_" + Date.now() + "_" + idx + "_" + Math.random().toString(36).slice(2, 5),
+                    id: `msg_${now}_${index}_${Math.random().toString(36).slice(2, 6)}`,
                     from: currentUser.id,
                     to: toId,
-                    sharedPostId: postId,
+                    sharedPostId: postToShareId,
                     text: "",
                     read: toId === currentUser.id,
-                    time: Date.now() + idx
+                    time: now + index
                 });
             });
 
             await saveDB();
-            showToast(`پست برای ${recipients.length} نفر ارسال شد`);
-            closeShareBottomSheet();
+            const count = recipients.length;
+            selectedShareRecipientIds.clear();
+            document.getElementById('share-post-modal').style.display = 'none';
+            updateShareFabUI();
+            showToast(`پست برای ${count} نفر ارسال شد`);
         }
 
-        function addNotification(toUserId, type, fromUserId, postId, snippet) {
+        function addNotification(toUserId, type, fromUserId, postId, detail) {
             DB.notifications.unshift({
                 id: "notif_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-                to: toUserId,
-                type,
-                from: fromUserId,
-                postId,
-                snippet,
-                read: false,
-                time: Date.now()
+                toUserId, type, fromUserId, postId, detail,
+                read: false, time: Date.now()
             });
         }
 
@@ -4597,7 +4552,7 @@
             dBadge.style.display = unreadMsgs > 0 ? 'flex' : 'none';
             dBadge.innerText = unreadMsgs;
 
-            const unreadNotifs = DB.notifications.filter(n => n.to === currentUser.id && !n.read).length;
+            const unreadNotifs = DB.notifications.filter(n => n.toUserId === currentUser.id && !n.read).length;
             const nBadge = document.getElementById('notif-badge');
             nBadge.style.display = unreadNotifs > 0 ? 'inline-flex' : 'none';
             nBadge.innerText = unreadNotifs;
@@ -4608,7 +4563,6 @@
             toggleDrawer(false);
             const modal = document.getElementById(modalId);
             modal.style.display = 'block';
-            modal.style.animation = 'modalPopIn 0.32s var(--ease-smooth)';
 
             if (modalId === 'edit-profile-modal') {
                 document.getElementById('edit-avatar-preview').src = currentUser.avatar;
@@ -4625,92 +4579,57 @@
 
         function closeSubModal(modalId) {
             playSoundEffect('tap');
-            const el = document.getElementById(modalId);
-            if (el) el.style.display = 'none';
+            document.getElementById(modalId).style.display = 'none';
         }
 
-        function renderNotifications() {
-            const myNotifs = DB.notifications.filter(n => n.to === currentUser.id);
-            myNotifs.forEach(n => n.read = true);
-            updateUnreadBadges();
-            saveDB();
-
-            const list = document.getElementById('notifications-list');
-            list.innerHTML = myNotifs.length ? myNotifs.map(n => {
-                const actor = DB.users.find(u => u.id === n.from) || { name: n.from, id: n.from };
-                let label = '';
-                if (n.type === 'like') label = `<strong>${actor.name}</strong> پست شما را لایک کرد: <em>${escapeHTML(n.snippet || '')}</em>`;
-                else if (n.type === 'comment') label = `<strong>${actor.name}</strong> کامنت گذاشت: <em>${escapeHTML(n.snippet || '')}</em>`;
-                else if (n.type === 'follow') label = `<strong>${actor.name}</strong> (@${actor.id}) شما را دنبال کرد`;
-                else if (n.type === 'story_tag') label = `<strong>${actor.name}</strong> (@${actor.id}) شما را در استوری تگ کرد`;
-
-                const clickAction = n.postId
-                    ? `closeSubModal('notifications-modal'); openUserProfile('${n.to}', '${n.postId}')`
-                    : `closeSubModal('notifications-modal'); openUserProfile('${actor.id}')`;
-
-                return `<div class="glass-3d" onclick="${clickAction}" style="padding:12px; border-radius:16px; margin-bottom:10px; font-size:0.9em; cursor:pointer;">${label}</div>`;
-            }).join('') : '<p style="text-align:center; color:var(--text-secondary);">اعلانی وجود ندارد.</p>';
-        }
-
-        function renderSavedPosts() {
-            const savedIds = currentUser.savedPosts || [];
-            const posts = DB.posts.filter(p => savedIds.includes(p.id));
-            const list = document.getElementById('saved-posts-list');
-            list.innerHTML = posts.length ? posts.map(p => createPostHTML(p)).join('') : '<p style="text-align:center; color:var(--text-secondary);">پست سیو شده‌ای وجود ندارد.</p>';
-            initPlyrPlayers();
-        }
-
-        let tempAvatarData = null;
+        let tempAvatarBase64 = null;
         function previewAvatarUpload(e) {
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(ev) {
-                tempAvatarData = ev.target.result;
-                document.getElementById('edit-avatar-preview').src = tempAvatarData;
+                tempAvatarBase64 = ev.target.result;
+                document.getElementById('edit-avatar-preview').src = tempAvatarBase64;
             };
             reader.readAsDataURL(file);
         }
 
         async function saveProfileField(field) {
-            playSoundEffect('tap');
+            playSoundEffect('post');
             if (field === 'avatar') {
-                if (!tempAvatarData) return showToast("ابتدا عکس را انتخاب کنید");
-                currentUser.avatar = tempAvatarData;
-                showToast("عکس پروفایل تایید شد");
+                if (!tempAvatarBase64) return showToast("ابتدا عکس انتخاب کنید");
+                currentUser.avatar = tempAvatarBase64;
+                showToast("عکس پروفایل آپدیت شد");
             } else if (field === 'name') {
                 const val = document.getElementById('edit-name-input').value.trim();
-                if (!val) return showToast("نام نمی‌تواند خالی باشد");
+                if (!val) return showToast("نام خالی است");
                 currentUser.name = val;
-                showToast("نام تایید شد");
+                showToast("نام آپدیت شد");
             } else if (field === 'id') {
                 const newId = document.getElementById('edit-id-input').value.trim();
                 if (!/^[a-zA-Z0-9_]+$/.test(newId)) return showToast("آیدی نامعتبر است");
-                if (newId !== currentUser.id && DB.users.some(u => u.id.toLowerCase() === newId.toLowerCase())) {
+                if (newId.toLowerCase() !== currentUser.id.toLowerCase() && DB.users.some(u => u.id.toLowerCase() === newId.toLowerCase())) {
                     return showToast("این آیدی تکراری است");
                 }
                 const oldId = currentUser.id;
                 currentUser.id = newId;
-                localStorage.setItem('ZEUCGARM_CURRENT_USER', newId);
+                if (newId.toLowerCase() === 'zeuc') currentUser.badge = 'gold';
                 DB.posts.forEach(p => { if (p.authorId === oldId) p.authorId = newId; });
                 DB.stories.forEach(s => { if (s.authorId === oldId) s.authorId = newId; });
-                DB.messages.forEach(m => {
-                    if (m.from === oldId) m.from = newId;
-                    if (m.to === oldId) m.to = newId;
-                });
-                showToast("آیدی تایید شد");
+                localStorage.setItem('ZEUCGARM_CURRENT_USER', newId);
+                showToast("آیدی تغییر کرد");
             } else if (field === 'pass') {
-                const val = document.getElementById('edit-pass-input').value;
-                if (val.length < 6) return showToast("رمز عبور حداقل ۶ کاراکتر باشد");
-                currentUser.pass = val;
+                const p = document.getElementById('edit-pass-input').value;
+                if (p.length < 6) return showToast("رمز حداقل ۶ کاراکتر باشد");
+                currentUser.pass = p;
                 document.getElementById('edit-pass-input').value = '';
-                showToast("رمز عبور تایید شد");
+                showToast("رمز عبور تغییر کرد");
             } else if (field === 'bio') {
                 currentUser.bio = document.getElementById('edit-bio-input').value.trim();
-                showToast("بیوگرافی تایید شد");
+                showToast("بیوگرافی ذخیره شد");
             } else if (field === 'locationVisibility') {
                 currentUser.showLocation = document.getElementById('edit-show-location').checked;
-                showToast(currentUser.showLocation ? "نمایش منطقه فعال شد" : "نمایش منطقه مخفی شد");
+                showToast("وضعیت نمایش منطقه ذخیره شد");
             }
 
             const idx = DB.users.findIndex(u => u.id === currentUser.id);
@@ -4720,26 +4639,34 @@
             renderMyProfile();
         }
 
-        function logoutUser() {
-            playSoundEffect('tap');
-            stopActiveMedia();
-            localStorage.removeItem('ZEUCGARM_CURRENT_USER');
-            location.reload();
+        async function renderNotifications() {
+            const list = document.getElementById('notifications-list');
+            const myNotifs = DB.notifications.filter(n => n.toUserId === currentUser.id);
+            myNotifs.forEach(n => n.read = true);
+            updateUnreadBadges();
+            await saveDB();
+
+            list.innerHTML = myNotifs.length ? myNotifs.map(n => {
+                const actor = DB.users.find(u => u.id === n.fromUserId) || { name: n.fromUserId, id: n.fromUserId };
+                let label = '';
+                if (n.type === 'like') label = `<strong>${actor.name}</strong> پست شما را لایک کرد`;
+                else if (n.type === 'comment') label = `<strong>${actor.name}</strong> کامنت گذاشت: "${escapeHTML(n.detail)}"`;
+                else if (n.type === 'follow') label = `<strong>${actor.name}</strong> شما را دنبال کرد`;
+                else if (n.type === 'story_tag') label = `<strong>${actor.name}</strong> شما را در استوری تگ کرد`;
+
+                const clickAction = n.postId
+                    ? `onclick="closeSubModal('notifications-modal'); openUserProfile('${currentUser.id}', '${n.postId}')"`
+                    : `onclick="closeSubModal('notifications-modal'); openUserProfile('${actor.id}')"`;
+
+                return `<div class="glass-3d" ${clickAction} style="padding:12px; border-radius:16px; margin-bottom:8px; font-size:0.9em; cursor:pointer;">${label}</div>`;
+            }).join('') : '<p style="text-align:center; color:var(--text-secondary);">اعلانی وجود ندارد.</p>';
         }
 
-        async function permanentlyDeleteAccount() {
-            playSoundEffect('tap');
-            const pass = document.getElementById('delete-account-pass').value;
-            if (pass !== currentUser.pass) return showToast("رمز عبور اشتباه است");
-            stopActiveMedia();
-            DB.users = DB.users.filter(u => u.id !== currentUser.id);
-            DB.posts = DB.posts.filter(p => p.authorId !== currentUser.id);
-            DB.stories = DB.stories.filter(s => s.authorId !== currentUser.id);
-            DB.messages = DB.messages.filter(m => m.from !== currentUser.id && m.to !== currentUser.id);
-            await saveDB();
-            localStorage.removeItem('ZEUCGARM_CURRENT_USER');
-            showToast("حساب شما به صورت دائمی حذف شد");
-            setTimeout(() => location.reload(), 700);
+        function renderSavedPosts() {
+            const list = document.getElementById('saved-posts-list');
+            const saved = DB.posts.filter(p => (currentUser.savedPosts || []).includes(p.id));
+            list.innerHTML = saved.length ? saved.map(p => createPostHTML(p)).join('') : '<p style="text-align:center; color:var(--text-secondary);">پست سیو شده‌ای وجود ندارد.</p>';
+            initPlyrPlayers();
         }
 
         function openAdminAuth() {
@@ -4747,7 +4674,7 @@
             toggleDrawer(false);
             document.getElementById('admin-pass-input').value = '';
             document.getElementById('admin-auth-modal').style.display = 'flex';
-            setTimeout(() => document.getElementById('admin-pass-input').focus(), 60);
+            setTimeout(() => document.getElementById('admin-pass-input').focus(), 80);
         }
 
         function closeAdminAuthModal() {
@@ -4757,59 +4684,14 @@
 
         function verifyAdminPassword() {
             const pass = document.getElementById('admin-pass-input').value;
-            if (pass === 'zeuc825') {
+            if (pass === "zeucadmin2026") {
                 playSoundEffect('post');
-                closeAdminAuthModal();
-                const panel = document.getElementById('admin-panel-modal');
-                panel.style.display = 'block';
-                panel.style.animation = 'modalPopIn 0.32s var(--ease-smooth)';
+                document.getElementById('admin-auth-modal').style.display = 'none';
+                document.getElementById('admin-panel-modal').style.display = 'block';
                 renderAdminUsersList();
             } else {
-                playSoundEffect('tap');
-                showToast("رمز مدیریت اشتباه است");
+                showToast("رمز اشتباه است");
             }
-        }
-
-        async function sendGlobalAdminAnnouncement() {
-            const text = document.getElementById('admin-announce-text').value.trim();
-            const seconds = parseInt(document.getElementById('admin-announce-seconds').value, 10) || 30;
-            if (!text) return showToast("متن اعلان را وارد کنید");
-
-            playSoundEffect('post');
-            DB.globalAnnouncement = {
-                text,
-                expiresAt: Date.now() + (seconds * 1000)
-            };
-            await saveDB();
-            document.getElementById('admin-announce-text').value = '';
-            showToast("اعلان سراسری ارسال شد");
-            checkGlobalAnnouncement();
-        }
-
-        let bannerTimerInterval = null;
-        function checkGlobalAnnouncement() {
-            const banner = document.getElementById('global-admin-banner');
-            const ann = DB.globalAnnouncement;
-            if (!ann || Date.now() > ann.expiresAt) {
-                banner.style.display = 'none';
-                if (bannerTimerInterval) clearInterval(bannerTimerInterval);
-                return;
-            }
-
-            banner.style.display = 'block';
-            document.getElementById('banner-message-content').innerText = ann.text;
-
-            if (bannerTimerInterval) clearInterval(bannerTimerInterval);
-            const tick = () => {
-                const rem = Math.max(0, Math.ceil((ann.expiresAt - Date.now()) / 1000));
-                document.getElementById('banner-timer-text').innerText = rem + 's';
-                if (rem <= 0) {
-                    banner.style.display = 'none';
-                    clearInterval(bannerTimerInterval);
-                }
-            };
-            tick();
-            bannerTimerInterval = setInterval(tick, 1000);
         }
 
         function renderAdminUsersList() {
@@ -4820,17 +4702,15 @@
             container.innerHTML = users.map(u => `
                 <div class="glass-3d" style="padding:12px; border-radius:16px; margin-bottom:10px;">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                        <div>
-                            <strong>${u.name}</strong> <span style="color:var(--accent-neon);" dir="ltr">@${u.id}</span>
-                        </div>
-                        <span style="font-size:0.75em; padding:2px 8px; border-radius:8px; background:rgba(255,255,255,0.1);">${u.status}</span>
+                        <div><strong>${u.name}</strong> <span style="color:var(--accent-neon);" dir="ltr">@${u.id}</span> ${getBadgeSVG(u.badge)}</div>
+                        <span style="font-size:0.8em; color:${u.status === 'banned' ? 'var(--danger)' : 'var(--success)'};">${u.status}</span>
                     </div>
                     <div style="display:flex; flex-wrap:wrap; gap:6px;">
                         <button class="btn-3d btn-cancel-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetBadge('${u.id}', 'blue')">تیک آبی</button>
                         <button class="btn-3d btn-gold-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetBadge('${u.id}', 'gold')">تیک طلایی</button>
                         <button class="btn-3d btn-cancel-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetBadge('${u.id}', 'none')">حذف تیک</button>
-                        <button class="btn-3d btn-cancel-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetStatus('${u.id}', 'restricted')">محدود کردن</button>
-                        <button class="btn-3d btn-danger-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetStatus('${u.id}', 'banned')">مسدود کردن</button>
+                        <button class="btn-3d btn-cancel-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetStatus('${u.id}', 'restricted')">محدودیت</button>
+                        <button class="btn-3d btn-danger-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetStatus('${u.id}', 'banned')">بن</button>
                         <button class="btn-3d btn-confirm-3d" style="width:auto; padding:6px 10px; font-size:0.78em;" onclick="adminSetStatus('${u.id}', 'active')">رفع محدودیت</button>
                     </div>
                 </div>
@@ -4840,47 +4720,88 @@
         async function adminSetBadge(userId, badge) {
             playSoundEffect('tap');
             const u = DB.users.find(x => x.id === userId);
-            if (!u) return;
-            u.badge = badge;
-            await saveDB();
-            showToast("وضعیت تیک به‌روزرسانی شد");
-            renderAdminUsersList();
+            if (u) { u.badge = badge; await saveDB(); renderAdminUsersList(); showToast("تیک بروز شد"); }
         }
 
         async function adminSetStatus(userId, status) {
             playSoundEffect('tap');
             const u = DB.users.find(x => x.id === userId);
-            if (!u) return;
-            u.status = status;
+            if (u) { u.status = status; await saveDB(); renderAdminUsersList(); showToast("وضعیت بروز شد"); }
+        }
+
+        let announcementTimerInterval = null;
+        async function sendGlobalAdminAnnouncement() {
+            const text = document.getElementById('admin-announce-text').value.trim();
+            const sec = parseInt(document.getElementById('admin-announce-seconds').value, 10) || 30;
+            if (!text) return showToast("متن اعلان را وارد کنید");
+
+            playSoundEffect('post');
+            DB.globalAnnouncement = { text, expiresAt: Date.now() + (sec * 1000) };
             await saveDB();
-            showToast("وضعیت حساب تغییر کرد");
-            renderAdminUsersList();
+            document.getElementById('admin-announce-text').value = '';
+            closeSubModal('admin-panel-modal');
+            checkGlobalAnnouncement();
+            showToast("اعلان سراسری ارسال شد");
+        }
+
+        function checkGlobalAnnouncement() {
+            const banner = document.getElementById('global-admin-banner');
+            const ann = DB.globalAnnouncement;
+            if (!ann || Date.now() > ann.expiresAt) { banner.style.display = 'none'; return; }
+
+            banner.style.display = 'block';
+            document.getElementById('banner-message-content').innerText = ann.text;
+            if (announcementTimerInterval) clearInterval(announcementTimerInterval);
+
+            const updateTimer = () => {
+                const rem = Math.max(0, Math.ceil((ann.expiresAt - Date.now()) / 1000));
+                document.getElementById('banner-timer-text').innerText = rem + 's';
+                if (rem <= 0) { clearInterval(announcementTimerInterval); banner.style.display = 'none'; }
+            };
+            updateTimer();
+            announcementTimerInterval = setInterval(updateTimer, 1000);
+        }
+
+        function logoutUser() {
+            playSoundEffect('tap');
+            stopActiveMedia();
+            localStorage.removeItem('ZEUCGARM_CURRENT_USER');
+            location.reload();
+        }
+
+        async function permanentlyDeleteAccount() {
+            const pass = document.getElementById('delete-account-pass').value;
+            if (pass !== currentUser.pass) return showToast("رمز عبور اشتباه است");
+
+            playSoundEffect('tap');
+            stopActiveMedia();
+            const uid = currentUser.id;
+            DB.users = DB.users.filter(u => u.id !== uid);
+            DB.posts = DB.posts.filter(p => p.authorId !== uid);
+            DB.stories = DB.stories.filter(s => s.authorId !== uid);
+            DB.messages = DB.messages.filter(m => m.from !== uid && m.to !== uid);
+            await saveDB();
+            localStorage.removeItem('ZEUCGARM_CURRENT_USER');
+            location.reload();
         }
 
         function refreshCurrentView() {
+            pruneExpiredStories();
             if (activeViewedUserId) {
                 openUserProfile(activeViewedUserId);
-                return;
-            }
-            const activeTab = document.querySelector('.tab-view.active');
-            if (!activeTab) return;
-            if (activeTab.id === 'view-home') {
+            } else if (document.getElementById('view-home').classList.contains('active')) {
                 renderStoriesBar();
                 renderHomeFeed();
-            } else if (activeTab.id === 'view-explore') {
+            } else if (document.getElementById('view-explore').classList.contains('active')) {
                 renderExplore();
-            } else if (activeTab.id === 'view-profile') {
+            } else if (document.getElementById('view-profile').classList.contains('active')) {
                 renderMyProfile();
             }
         }
 
         function escapeHTML(str) {
             if (!str) return '';
-            return String(str)
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+            return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag]));
         }
     </script>
 </body>
